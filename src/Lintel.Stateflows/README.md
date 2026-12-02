@@ -20,7 +20,7 @@ public enum DocumentState { Draft, Sent, Accepted, Rejected }
 
 public enum DocumentAction { Edit, Send, Accept, Reject }
 
-public sealed class DocumentWorkflow : StateMachineConfigurator<Document, DocumentState, DocumentAction>
+public sealed class DocumentWorkflow : StateMachineConfiguration<Document, DocumentState, DocumentAction>
 {
     protected override void Configure(Stateless.StateMachine<DocumentState, DocumentAction> stateMachine, Document entity)
     {

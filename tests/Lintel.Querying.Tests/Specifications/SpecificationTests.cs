@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using Lintel.Specifications;
+using Lintel.Querying.Specifications;
 
 namespace Lintel.Querying.Tests.Specifications;
 

@@ -1,4 +1,4 @@
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Invokes handlers one after another in registration order. The first exception stops the publishing.

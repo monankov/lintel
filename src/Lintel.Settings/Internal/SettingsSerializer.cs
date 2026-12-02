@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.DataProtection;
 namespace Lintel.Settings.Internal;
 
 /// <summary>
-/// System.Text.Json options that implement <see cref="OptionAttribute"/> and the Structr (Newtonsoft) conventions:
+/// System.Text.Json options that implement <see cref="SettingAttribute"/> and the Structr (Newtonsoft) conventions:
 /// case-insensitive names, comments and trailing commas allowed, private setters are written, enums by name or number.
 /// </summary>
 internal static class SettingsSerializer
@@ -61,7 +61,7 @@ internal static class SettingsSerializer
                 property.Set = (target, value) => setter.Invoke(target, [value]);
             }
 
-            if (propertyInfo.GetCustomAttribute<OptionAttribute>() is not { } option)
+            if (propertyInfo.GetCustomAttribute<SettingAttribute>() is not { } option)
             {
                 continue;
             }
@@ -112,7 +112,7 @@ internal static class SettingsSerializer
 
     private static IDataProtector Protector(IDataProtector? dataProtector, PropertyInfo property)
         => dataProtector ?? throw new InvalidOperationException(
-            $"{property.DeclaringType?.Name}.{property.Name} is [Option(Protected = true)], but SettingsProviderOptions.DataProtector is not set.");
+            $"{property.DeclaringType?.Name}.{property.Name} is [Setting(Protected = true)], but SettingsProviderOptions.DataProtector is not set.");
 
     private static object? ConvertDefault(object value, PropertyInfo property)
     {

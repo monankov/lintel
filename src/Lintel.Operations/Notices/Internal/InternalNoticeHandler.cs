@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Lintel.Notices.Internal;
+namespace Lintel.Operations.Notices.Internal;
 
 internal abstract class InternalHandler
 {

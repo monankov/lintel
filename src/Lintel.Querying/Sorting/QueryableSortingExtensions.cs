@@ -119,7 +119,7 @@ public static class QueryableSortingExtensions
     /// <exception cref="InvalidOperationException">If the query is not sorted or the property is not found.</exception>
     [RequiresUnreferencedCode(PropertyPath.TrimmingMessage)]
     [RequiresDynamicCode(PropertyPath.DynamicCodeMessage)]
-    public static IOrderedQueryable<T> ThenBy<T>(this IQueryable<T> query, string propertyName, SortOrder order)
+    public static IOrderedQueryable<T> ThenBy<T>(this IOrderedQueryable<T> query, string propertyName, SortOrder order)
         => Order(query, propertyName, order == SortOrder.Asc ? nameof(Queryable.ThenBy) : nameof(Queryable.ThenByDescending));
 
     /// <summary>Adds a subsequent sort by a property in ascending order.</summary>

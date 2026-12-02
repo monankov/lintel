@@ -1,4 +1,4 @@
-namespace Lintel.Collections;
+namespace Lintel.Querying;
 
 /// <summary>
 /// Creation and conversion of <see cref="PagedList{T}"/>.
@@ -6,7 +6,9 @@ namespace Lintel.Collections;
 public static class PagedListExtensions
 {
     /// <summary>
-    /// Creates a page from items that are already sliced out of the whole set.
+    /// Wraps items that are already one page of the whole set (for example, loaded with <c>Skip</c>/<c>Take</c>)
+    /// together with the paging values. To take a page out of the whole set, use
+    /// <see cref="ToPagedList{T}(IEnumerable{T}, int, int)"/>.
     /// </summary>
     /// <typeparam name="T">The type of items.</typeparam>
     /// <param name="items">The items of this page.</param>
@@ -16,7 +18,7 @@ public static class PagedListExtensions
     /// <returns>The page.</returns>
     /// <exception cref="ArgumentNullException">If <paramref name="items"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentOutOfRangeException">If the paging values are inconsistent.</exception>
-    public static PagedList<T> ToPagedList<T>(this IEnumerable<T> items, int totalItems, int pageNumber, int pageSize)
+    public static PagedList<T> AsPagedList<T>(this IEnumerable<T> items, int totalItems, int pageNumber, int pageSize)
         => new(items, totalItems, pageNumber, pageSize);
 
     /// <summary>

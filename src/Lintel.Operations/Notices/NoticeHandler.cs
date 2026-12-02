@@ -1,4 +1,4 @@
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Base class for synchronous notice handlers.

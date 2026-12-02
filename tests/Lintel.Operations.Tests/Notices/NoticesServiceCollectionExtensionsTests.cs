@@ -1,4 +1,4 @@
-using Lintel.Notices;
+using Lintel.Operations.Notices;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Lintel.Operations.Tests.Notices;

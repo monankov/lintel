@@ -14,7 +14,7 @@ public class HierarchyId
 {
     private const char _separator = '/';
 
-    private List<int> _nodes;
+    private readonly List<int> _nodes;
 
     /// <summary>
     /// Initializes a path from node identifiers, root first.
@@ -84,24 +84,26 @@ public class HierarchyId
     public HierarchyId GetDescendant(int node) => new([.. _nodes, node]);
 
     /// <summary>
-    /// Moves this path from the subtree of <paramref name="sourceAncestor"/> to the subtree of <paramref name="destAncestor"/>:
-    /// the prefix <paramref name="sourceAncestor"/> is replaced with <paramref name="destAncestor"/>.
+    /// Returns this path moved from the subtree of <paramref name="oldRoot"/> to the subtree of <paramref name="newRoot"/>:
+    /// the prefix <paramref name="oldRoot"/> is replaced with <paramref name="newRoot"/>. This path does not change
+    /// (as <c>GetReparentedValue</c> of SQL Server <c>hierarchyid</c>).
     /// </summary>
-    /// <param name="sourceAncestor">The current ancestor path.</param>
-    /// <param name="destAncestor">The new ancestor path.</param>
+    /// <param name="oldRoot">The current ancestor path.</param>
+    /// <param name="newRoot">The new ancestor path.</param>
+    /// <returns>The moved path.</returns>
     /// <exception cref="ArgumentNullException">If any argument is <see langword="null"/>.</exception>
-    /// <exception cref="InvalidOperationException">If this path is not a descendant of <paramref name="sourceAncestor"/>.</exception>
-    public void Move(HierarchyId sourceAncestor, HierarchyId destAncestor)
+    /// <exception cref="InvalidOperationException">If this path is not a descendant of <paramref name="oldRoot"/>.</exception>
+    public HierarchyId GetReparentedValue(HierarchyId oldRoot, HierarchyId newRoot)
     {
-        ArgumentNullException.ThrowIfNull(sourceAncestor);
-        ArgumentNullException.ThrowIfNull(destAncestor);
+        ArgumentNullException.ThrowIfNull(oldRoot);
+        ArgumentNullException.ThrowIfNull(newRoot);
 
-        if (!IsDescendantOf(sourceAncestor))
+        if (!IsDescendantOf(oldRoot))
         {
-            throw new InvalidOperationException($"Current hierarchyid {this} isn't descendant of {sourceAncestor}");
+            throw new InvalidOperationException($"Current hierarchyid {this} isn't descendant of {oldRoot}");
         }
 
-        _nodes = [.. destAncestor._nodes, .. _nodes.Skip(sourceAncestor._nodes.Count)];
+        return new HierarchyId([.. newRoot._nodes, .. _nodes.Skip(oldRoot._nodes.Count)]);
     }
 
     /// <summary>Returns the path as <c>/1/2/3/</c>.</summary>

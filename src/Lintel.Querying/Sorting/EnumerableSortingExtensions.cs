@@ -96,18 +96,14 @@ public static class EnumerableSortingExtensions
     /// <returns>The sorted sequence.</returns>
     /// <exception cref="ArgumentNullException">If <paramref name="source"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">If <paramref name="propertyName"/> is empty.</exception>
-    /// <exception cref="InvalidOperationException">If the sequence is not sorted or the property is not found.</exception>
+    /// <exception cref="InvalidOperationException">If the property is not found.</exception>
     [RequiresUnreferencedCode(PropertyPath.TrimmingMessage)]
-    public static IOrderedEnumerable<T> ThenBy<T>(this IEnumerable<T> source, string propertyName, SortOrder order)
+    public static IOrderedEnumerable<T> ThenBy<T>(this IOrderedEnumerable<T> source, string propertyName, SortOrder order)
     {
         ArgumentNullException.ThrowIfNull(source);
-        if (source is not IOrderedEnumerable<T> ordered)
-        {
-            throw new InvalidOperationException($"{nameof(ThenBy)} requires a sorted sequence. Call OrderBy first.");
-        }
 
         var key = KeySelector<T>(propertyName);
-        return order == SortOrder.Asc ? ordered.ThenBy(key) : ordered.ThenByDescending(key);
+        return order == SortOrder.Asc ? source.ThenBy(key) : source.ThenByDescending(key);
     }
 
     /// <summary>Adds a subsequent sort by a property in ascending order.</summary>

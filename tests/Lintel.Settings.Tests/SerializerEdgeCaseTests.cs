@@ -14,25 +14,25 @@ public sealed class SerializerEdgeCaseTests : IDisposable
 
     public class EnumDefaults
     {
-        [Option(DefaultValue = "high")]
+        [Setting(DefaultValue = "high")]
         public Level ByName { get; set; }
 
-        [Option(DefaultValue = 1)]
+        [Setting(DefaultValue = 1)]
         public Level ByNumber { get; set; }
 
-        [Option(DefaultValue = 30)]
+        [Setting(DefaultValue = 30)]
         public int? Seconds { get; set; }
     }
 
     public class EncryptedNumber
     {
-        [Option(EncryptionPassphrase = "x")]
+        [Setting(EncryptionPassphrase = "x")]
         public int Pin { get; set; }
     }
 
     public class BothEncryptions
     {
-        [Option(EncryptionPassphrase = "x", Protected = true)]
+        [Setting(EncryptionPassphrase = "x", Protected = true)]
         public string? Secret { get; set; }
     }
 

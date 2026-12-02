@@ -122,12 +122,12 @@ public class SortingTests
     }
 
     [Fact]
-    public void ThenBy_on_unsorted_source_throws()
+    public void ThenBy_on_unsorted_query_throws()
     {
-        var enumerable = () => Items().ThenBy("Foo", SortOrder.Asc);
-        var queryable = () => Items().AsQueryable().Where(x => x.Foo > 0).ThenBy("Foo", SortOrder.Asc);
+        // IOrderedQueryable is only the static type: many providers return it for every query (EF Core does).
+        var unsorted = (IOrderedQueryable<FooBar>)Items().AsQueryable().Where(x => x.Foo > 0);
+        var queryable = () => unsorted.ThenBy("Foo", SortOrder.Asc);
 
-        enumerable.Should().Throw<InvalidOperationException>().WithMessage("*requires a sorted sequence*");
         queryable.Should().Throw<InvalidOperationException>().WithMessage("*requires a sorted query*");
     }
 

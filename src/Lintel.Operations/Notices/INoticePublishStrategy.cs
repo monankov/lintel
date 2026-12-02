@@ -1,4 +1,4 @@
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Defines how the handlers of a notice are invoked.

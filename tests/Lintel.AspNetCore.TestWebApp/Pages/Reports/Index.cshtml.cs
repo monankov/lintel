@@ -1,5 +1,5 @@
 using Lintel.AspNetCore.TestWebApp.Models;
-using Lintel.Collections;
+using Lintel.Querying;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Lintel.AspNetCore.TestWebApp.Pages.Reports;

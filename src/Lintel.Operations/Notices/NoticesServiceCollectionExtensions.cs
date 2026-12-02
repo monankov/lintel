@@ -1,6 +1,6 @@
 using System.Reflection;
-using Lintel.Notices;
 using Lintel.Operations.Internal;
+using Lintel.Operations.Notices;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Microsoft.Extensions.DependencyInjection;

@@ -28,7 +28,7 @@ public sealed class Document
 }
 
 /// <summary>Draft → Sent (only with content) → Accepted / Rejected.</summary>
-public sealed class DocumentWorkflow : StateMachineConfigurator<Document, DocumentState, DocumentAction>
+public sealed class DocumentWorkflow : StateMachineConfiguration<Document, DocumentState, DocumentAction>
 {
     protected override void Configure(Stateless.StateMachine<DocumentState, DocumentAction> stateMachine, Document entity)
     {
@@ -85,7 +85,7 @@ public sealed class Invoice
 public interface IUnregisteredService;
 
 /// <summary>Depends on a service that is not registered, so it cannot be constructed.</summary>
-public sealed class InvoiceWorkflow(IUnregisteredService service) : StateMachineConfigurator<Invoice, DocumentState, DocumentAction>
+public sealed class InvoiceWorkflow(IUnregisteredService service) : StateMachineConfiguration<Invoice, DocumentState, DocumentAction>
 {
     protected override void Configure(Stateless.StateMachine<DocumentState, DocumentAction> stateMachine, Invoice entity)
         => _ = service;

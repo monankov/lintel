@@ -17,7 +17,7 @@ namespace Lintel.Domain;
 /// <para>For new code, a C# <c>record</c> gives the same value semantics without reflection.</para>
 /// </remarks>
 /// <typeparam name="TValueObject">The deriving value object type.</typeparam>
-public class ValueObject<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] TValueObject>
+public abstract class ValueObject<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] TValueObject>
     : IEquatable<TValueObject>
     where TValueObject : ValueObject<TValueObject>
 {

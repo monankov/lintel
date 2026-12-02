@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Configures the services registered by <c>services.AddNotices(...)</c>.

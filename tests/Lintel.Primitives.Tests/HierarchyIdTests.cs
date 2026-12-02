@@ -74,32 +74,27 @@ public class HierarchyIdTests
         => Path(1, 2, 3, 4, 5).GetDescendant(6).ToString().Should().Be("/1/2/3/4/5/6/");
 
     [Fact]
-    public void Move_replaces_ancestor_prefix()
+    public void GetReparentedValue_replaces_ancestor_prefix_and_keeps_the_original()
     {
         var path = Path(11, 12, 13, 14, 15);
 
-        path.Move(Path(11, 12, 13), Path(21, 22));
+        var moved = path.GetReparentedValue(Path(11, 12, 13), Path(21, 22));
 
-        path.ToString().Should().Be("/21/22/14/15/");
+        moved.ToString().Should().Be("/21/22/14/15/");
+        path.ToString().Should().Be("/11/12/13/14/15/");
     }
 
     [Fact]
-    public void Move_replaces_only_the_prefix_when_segments_repeat()
-    {
-        var path = Path(1, 2, 1, 2, 3);
-
-        path.Move(Path(1, 2), Path(9));
-
-        path.ToString().Should().Be("/9/1/2/3/");
-    }
+    public void GetReparentedValue_replaces_only_the_prefix_when_segments_repeat()
+        => Path(1, 2, 1, 2, 3).GetReparentedValue(Path(1, 2), Path(9)).ToString().Should().Be("/9/1/2/3/");
 
     [Fact]
-    public void Move_throws_when_not_descendant_of_source()
+    public void GetReparentedValue_throws_when_not_descendant_of_old_root()
     {
         // 7 is an ancestor node, but /1/7/ is not the prefix of /5/7/9/.
         var path = Path(5, 7, 9);
 
-        var act = () => path.Move(Path(1, 7), Path(2));
+        var act = () => path.GetReparentedValue(Path(1, 7), Path(2));
 
         act.Should().Throw<InvalidOperationException>()
             .WithMessage("Current hierarchyid /5/7/9/ isn't descendant of /1/7/");
@@ -109,9 +104,9 @@ public class HierarchyIdTests
     [Theory]
     [InlineData(false, true)]
     [InlineData(true, false)]
-    public void Move_throws_when_argument_is_null(bool sourceIsNull, bool destIsNull)
+    public void GetReparentedValue_throws_when_argument_is_null(bool oldRootIsNull, bool newRootIsNull)
     {
-        var act = () => Path(11, 12, 13).Move(sourceIsNull ? null! : Path(11), destIsNull ? null! : Path(21));
+        var act = () => Path(11, 12, 13).GetReparentedValue(oldRootIsNull ? null! : Path(11), newRootIsNull ? null! : Path(21));
 
         act.Should().Throw<ArgumentNullException>();
     }

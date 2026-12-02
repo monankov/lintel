@@ -19,16 +19,16 @@ public class TestSettings
 {
     public string? FileName { get; set; }
 
-    [Option(Alias = "SomeOwnerNameAlias")]
+    [Setting(Alias = "SomeOwnerNameAlias")]
     public string? OwnerName { get; set; }
 
-    [Option(DefaultValue = "help.example.com")]
+    [Setting(DefaultValue = "help.example.com")]
     public string? HelpUrl { get; set; }
 
-    [Option(DefaultValue = 25)]
+    [Setting(DefaultValue = 25)]
     public long Timeout { get; set; }
 
-    [Option(EncryptionPassphrase = "abcdef")]
+    [Setting(EncryptionPassphrase = "abcdef")]
     public string? ApiKey { get; set; }
 
     public bool Enabled { get; set; }
@@ -48,7 +48,7 @@ public class TestSettings
 
 public class ProtectedSettings
 {
-    [Option(Protected = true)]
+    [Setting(Protected = true)]
     public string? Password { get; set; }
 }
 

@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Lintel.Specifications.Internal;
+using Lintel.Querying.Specifications.Internal;
 
-namespace Lintel.Specifications;
+namespace Lintel.Querying.Specifications;
 
 /// <summary>
 /// Encapsulates a business rule as an expression that can be checked in memory

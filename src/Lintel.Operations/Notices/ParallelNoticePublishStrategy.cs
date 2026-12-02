@@ -1,4 +1,4 @@
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Starts all handlers at once and waits for all of them to complete.

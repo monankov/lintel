@@ -1,6 +1,6 @@
-using Lintel.Specifications.Internal;
+using Lintel.Querying.Specifications.Internal;
 
-namespace Lintel.Specifications;
+namespace Lintel.Querying.Specifications;
 
 /// <summary>
 /// Composition of specifications and filtering of sequences by specifications.

@@ -24,7 +24,7 @@ public abstract class Entity<TEntity> : IEquatable<TEntity>
     /// <summary>
     /// The cached hash code, or <see langword="null"/> while it has not been computed.
     /// </summary>
-    protected int? CachedHashCode;
+    private int? _cachedHashCode;
 
     /// <summary>
     /// Initializes a new instance of the entity.
@@ -65,8 +65,8 @@ public abstract class Entity<TEntity> : IEquatable<TEntity>
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        CachedHashCode ??= IsTransient() ? base.GetHashCode() : GenerateHashCode();
-        return CachedHashCode.Value;
+        _cachedHashCode ??= IsTransient() ? base.GetHashCode() : GenerateHashCode();
+        return _cachedHashCode.Value;
     }
 
     /// <summary>Compares entities by identity.</summary>

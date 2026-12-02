@@ -35,7 +35,7 @@ public interface IStateMachine<TState, TTrigger>
 /// </summary>
 /// <typeparam name="TState">The type of states.</typeparam>
 /// <typeparam name="TTrigger">The type of triggers.</typeparam>
-public class StateMachine<TState, TTrigger> : IStateMachine<TState, TTrigger>
+internal sealed class StateMachineAdapter<TState, TTrigger> : IStateMachine<TState, TTrigger>
 {
     private readonly Stateless.StateMachine<TState, TTrigger> _stateMachine;
 
@@ -44,7 +44,7 @@ public class StateMachine<TState, TTrigger> : IStateMachine<TState, TTrigger>
     /// </summary>
     /// <param name="stateMachine">The configured Stateless machine.</param>
     /// <exception cref="ArgumentNullException">If <paramref name="stateMachine"/> is <see langword="null"/>.</exception>
-    public StateMachine(Stateless.StateMachine<TState, TTrigger> stateMachine)
+    public StateMachineAdapter(Stateless.StateMachine<TState, TTrigger> stateMachine)
     {
         ArgumentNullException.ThrowIfNull(stateMachine);
 

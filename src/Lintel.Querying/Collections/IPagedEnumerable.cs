@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace Lintel.Collections;
+namespace Lintel.Querying;
 
 /// <summary>
 /// A page of items from a larger set, with paging metadata.

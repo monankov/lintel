@@ -3,37 +3,37 @@ using Microsoft.AspNetCore.DataProtection;
 namespace Lintel.Settings;
 
 /// <summary>
-/// Read access to typed settings. Inject <c>IConfiguration&lt;MySettings&gt;</c> and read <see cref="Settings"/>.
+/// Read access to typed settings. Inject <c>ISettings&lt;MySettings&gt;</c> and read <see cref="Value"/>.
 /// </summary>
 /// <remarks>
-/// Not to be confused with <c>Microsoft.Extensions.Configuration.IConfiguration</c> (non-generic):
-/// this one is a typed view over a settings file that the application can also change at runtime.
+/// A typed view over a settings file that the application can also change at runtime
+/// (<see cref="ISettingsWriter{TSettings}"/>).
 /// </remarks>
 /// <typeparam name="TSettings">The settings type.</typeparam>
-public interface IConfiguration<out TSettings> where TSettings : class, new()
+public interface ISettings<out TSettings> where TSettings : class, new()
 {
     /// <summary>The current settings. With caching on, the same instance updated when the file changes.</summary>
-    TSettings Settings { get; }
+    TSettings Value { get; }
 }
 
 /// <summary>
 /// Write access to typed settings.
 /// </summary>
 /// <typeparam name="TSettings">The settings type.</typeparam>
-public interface IConfigurator<TSettings> where TSettings : class, new()
+public interface ISettingsWriter<TSettings> where TSettings : class, new()
 {
     /// <summary>
     /// Applies <paramref name="changes"/> to the current settings and saves them.
     /// </summary>
     /// <param name="changes">The changes.</param>
-    void Configure(Action<TSettings> changes);
+    void Update(Action<TSettings> changes);
 }
 
 /// <summary>
 /// Configures how a property is stored.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = false)]
-public sealed class OptionAttribute : Attribute
+public sealed class SettingAttribute : Attribute
 {
     /// <summary>The name of the property in the file, instead of the property name.</summary>
     public string? Alias { get; set; }
@@ -65,7 +65,7 @@ public class SettingsProviderOptions
     /// </summary>
     public bool Cache { get; set; } = true;
 
-    /// <summary>The protector of <see cref="OptionAttribute.Protected"/> properties.</summary>
+    /// <summary>The protector of <see cref="SettingAttribute.Protected"/> properties.</summary>
     /// <example><c>options.DataProtector = sp.GetRequiredService&lt;IDataProtectionProvider&gt;().CreateProtector("Settings");</c></example>
     public IDataProtector? DataProtector { get; set; }
 }

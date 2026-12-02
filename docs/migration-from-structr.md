@@ -10,8 +10,8 @@ some behavior is different; the important changes are listed for each package.
 
 | Structr package | Lintel package | Namespace |
 |---|---|---|
-| `Structr.Operations`, `Structr.Notices` | `Lintel.Operations` | `Lintel.Operations`, `Lintel.Notices` |
-| `Structr.Specifications`, `Structr.Collections`, sorting from `Structr.Abstractions` | `Lintel.Querying` | `Lintel.Specifications`, `Lintel.Collections`, `Lintel.Querying` |
+| `Structr.Operations`, `Structr.Notices` | `Lintel.Operations` | `Lintel.Operations`, `Lintel.Operations.Notices` |
+| `Structr.Specifications`, `Structr.Collections`, sorting from `Structr.Abstractions` | `Lintel.Querying` | `Lintel.Querying.Specifications`, `Lintel.Querying` |
 | `Structr.Domain` | `Lintel.Domain` | `Lintel.Domain` |
 | `Structr.Abstractions` (`TreeNode`, `HierarchyId`, sequential GUIDs, enum and string helpers), `Structr.IO.SequentialFileName` | `Lintel.Primitives` | `Lintel.Primitives` |
 | `Structr.EntityFrameworkCore` | `Lintel.EntityFrameworkCore` | `Lintel.EntityFrameworkCore` |
@@ -28,7 +28,8 @@ The other Structr packages are not moved. See [section 4](#4-what-is-not-moved) 
 1. Move the project to .NET 10 (Lintel requires `net10.0`).
 2. Replace the `Structr.*` package references with `Lintel.*` (see the table).
 3. Replace the namespaces. A search and replace over the solution is usually enough:
-   `Structr.Operations` → `Lintel.Operations`, `Structr.Notices` → `Lintel.Notices`, and so on.
+   `Structr.Operations` → `Lintel.Operations`, `Structr.Notices` → `Lintel.Operations.Notices`,
+   `Structr.Collections` → `Lintel.Querying`, `Structr.Specifications` → `Lintel.Querying.Specifications`, and so on.
 4. In `_ViewImports.cshtml`: `@addTagHelper *, Structr.AspNetCore` → `@addTagHelper *, Lintel.AspNetCore`.
 5. Build, fix the few API changes below, and run the tests.
 6. Read the behavior changes of the packages you use. Most of them are bug fixes, but a test that expected the old
@@ -63,9 +64,11 @@ handler then ran two times).
 | Structr | Lintel |
 |---|---|
 | `SortOrder` from `Structr.Abstractions`; `OrderBy`/`ThenBy`/`PageBy` from `Structr.Abstractions.Extensions` | `using Lintel.Querying;` |
-| `IPagedList<T>`, `PagedList<T>` from `Structr.Collections` | the same names in `Lintel.Collections` |
+| `IPagedList<T>`, `PagedList<T>` from `Structr.Collections` | the same names in `Lintel.Querying` |
 | `SerializablePagedList<T>` | `PagedResult<T>` (a record): `page.ToPagedResult()`, `result.ToPagedList()` |
-| `ToPagedList(IQueryable, ...)` from `Structr.EntityFrameworkCore` | `ToPagedList` in `Lintel.Collections`; `ToPagedListAsync` in `Lintel.EntityFrameworkCore` |
+| `ToPagedList(IQueryable, ...)` from `Structr.EntityFrameworkCore` | `ToPagedList` in `Lintel.Querying`; `ToPagedListAsync` in `Lintel.EntityFrameworkCore` |
+| `items.ToPagedList(totalItems, pageNumber, pageSize)` (items that are already one page) | **Breaking:** `items.AsPagedList(totalItems, pageNumber, pageSize)` |
+| `ThenBy(name, order)` on any sequence | **Breaking:** only on a sorted one (`IOrderedEnumerable`/`IOrderedQueryable`), as the other `ThenBy` methods; call `OrderBy` first |
 | `Structr.Collections.Extensions.AutoMapper` (`MapTo`) | `page.Map(x => ...)` |
 
 Behavior:
@@ -77,6 +80,8 @@ Behavior:
 ### Lintel.Domain
 
 The classes and interfaces keep their names. `CreatedBy`, `ModifiedBy` and `DeletedBy` are `string?` now.
+`ValueObject<T>` is abstract (derive your value objects from it, as before), and the `CachedHashCode` field of
+`Entity` is private.
 
 Behavior:
 - The hash code of an entity does not change after it is saved, so it is not "lost" in a `HashSet`.
@@ -97,7 +102,10 @@ Sequential GUIDs are the same as in Structr, byte by byte.
 
 Behavior:
 - `HierarchyId.Parse` is strict: empty, non-numeric and negative parts throw (Structr skipped them).
-  `HierarchyId.Move` replaces only the start of the path, and `GetAncestor(n)` requires `1 <= n < GetLevel()`.
+  `GetAncestor(n)` requires `1 <= n < GetLevel()`.
+- **Breaking:** `HierarchyId` does not change. `path.Move(oldRoot, newRoot)` is now
+  `path = path.GetReparentedValue(oldRoot, newRoot)` (the name of the SQL Server `hierarchyid` method). It replaces only
+  the start of the path.
 - `TreeNode.AddChild` moves a node from its old parent and rejects cycles.
 - `GetDisplayName` and `GetDescription` return the name of the value when there is no attribute, instead of `null`.
 - `Cast` also supports `Guid`, `DateOnly`, `TimeOnly`, `TimeSpan`, `DateTimeOffset`, `Uri` and other types with a
@@ -158,18 +166,36 @@ Behavior:
 ### Lintel.Settings
 
 `using Structr.Configuration;` → `using Lintel.Settings;`, `Structr.Configuration.Providers` →
-`Lintel.Settings.Providers`. Signatures, file formats and the passphrase encryption are the same, so existing files work.
+`Lintel.Settings.Providers`. File formats and the passphrase encryption are the same, so existing files work.
+
+**Breaking:** the API uses "settings" names, so it is not confused with `IConfiguration` of ASP.NET Core:
+
+| Structr | Lintel |
+|---|---|
+| `services.AddConfiguration()` | `services.AddSettings()` |
+| `IConfiguration<T>`, `.Settings` | `ISettings<T>`, `.Value` |
+| `IConfigurator<T>`, `.Configure(s => ...)` | `ISettingsWriter<T>`, `.Update(s => ...)` |
+| `[Option(...)]` | `[Setting(...)]` |
+| `ConfigurationServiceBuilder` | `SettingsServiceBuilder` |
+
+`AddJson`, `AddXml`, `AddInMemory`, `AddProvider` and the providers keep their names.
 
 Behavior:
 - JSON is read with System.Text.Json. Names are not case-sensitive, and comments and trailing commas are allowed, as
   before. **Enums are written by name** (`"Mode": "On"`), Structr wrote numbers; both are read.
 - The file is written atomically, and reading and writing are thread-safe.
-- New: `[Option(Protected = true)]` encrypts with ASP.NET Core Data Protection. Prefer it to `EncryptionPassphrase`
+- New: `[Setting(Protected = true)]` encrypts with ASP.NET Core Data Protection. Prefer it to `EncryptionPassphrase`
   for new settings.
 
 ### Lintel.Stateflows
 
 `using Structr.Stateflows;` → `using Lintel.Stateflows;`. Configurations use the Stateless API as before.
+
+**Breaking:**
+- `StateMachineConfigurator` and `IStateMachineConfigurator` are removed: they were the same as
+  `StateMachineConfiguration` and `IStateMachineConfiguration`. Rename the base class.
+- The class `StateMachine<TState, TTrigger>` (the wrapper of the Stateless machine) is internal now, so it does not
+  conflict with `Stateless.StateMachine`. Use `IStateMachine<TState, TTrigger>`.
 
 Behavior:
 - **All** configurations of an entity are applied, in the order of registration. In Structr only the last one was

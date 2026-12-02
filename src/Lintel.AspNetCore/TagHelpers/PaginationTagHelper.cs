@@ -1,7 +1,7 @@
 using System.Globalization;
 using Lintel.AspNetCore.Http;
 using Lintel.AspNetCore.TagHelpers.Internal;
-using Lintel.Collections;
+using Lintel.Querying;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;

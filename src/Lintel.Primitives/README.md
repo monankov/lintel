@@ -49,6 +49,7 @@ node.GetLevel();            // 3
 node.GetAncestor(1);        // /1/5/
 node.IsDescendantOf(5);     // true
 node.GetDescendant(40);     // /1/5/12/40/
+node.GetReparentedValue(HierarchyId.Parse("/1/5/"), HierarchyId.Parse("/2/"));  // /2/12/ (node does not change)
 ```
 
 ## Other helpers

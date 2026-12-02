@@ -1,5 +1,5 @@
-using Lintel.Collections;
 using Lintel.EntityFrameworkCore.Tests.TestUtils;
+using Lintel.Querying;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 

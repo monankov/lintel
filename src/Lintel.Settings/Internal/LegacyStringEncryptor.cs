@@ -4,7 +4,7 @@ using System.Text;
 namespace Lintel.Settings.Internal;
 
 /// <summary>
-/// The encryption of <c>[Option(EncryptionPassphrase = ...)]</c> from Structr.Configuration, byte for byte:
+/// The encryption of <c>[Setting(EncryptionPassphrase = ...)]</c> from Structr.Configuration, byte for byte:
 /// AES-192-CBC with PKCS7 padding, the key is the first 24 bytes of SHA-512 of the UTF-8 passphrase,
 /// the output is Base64 of a random 16-byte IV followed by the ciphertext.
 /// </summary>

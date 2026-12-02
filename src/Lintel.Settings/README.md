@@ -21,23 +21,23 @@ public sealed class SmtpSettings
 {
     public string Host { get; set; } = "";
 
-    [Option(DefaultValue = 25)]
+    [Setting(DefaultValue = 25)]
     public int Port { get; set; }
 
-    [Option(Alias = "user")]
+    [Setting(Alias = "user")]
     public string? UserName { get; set; }
 }
 
-builder.Services.AddConfiguration()
+builder.Services.AddSettings()
     .AddJson<SmtpSettings>(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "smtp.json"));
 ```
 
 ```csharp
-public sealed class MailService(IConfiguration<SmtpSettings> configuration, IConfigurator<SmtpSettings> configurator)
+public sealed class MailService(ISettings<SmtpSettings> settings, ISettingsWriter<SmtpSettings> writer)
 {
-    public string Host => configuration.Settings.Host;                     // read
+    public string Host => settings.Value.Host;                         // read
 
-    public void ChangeHost(string host) => configurator.Configure(s => s.Host = host); // change and save
+    public void ChangeHost(string host) => writer.Update(s => s.Host = host); // change and save
 }
 ```
 
@@ -49,10 +49,10 @@ then moved over the original, so readers never see a half-written file.
 
 | Option | Meaning |
 |---|---|
-| `[Option(Alias = "...")]` | another name of the property in the file |
-| `[Option(DefaultValue = ...)]` | the value when the file has none |
-| `[Option(Protected = true)]` | the string is encrypted in the file with ASP.NET Core Data Protection; set `DataProtector` in the provider options |
-| `[Option(EncryptionPassphrase = "...")]` | the string is encrypted with a passphrase in the code (the Structr format, for existing files only) |
+| `[Setting(Alias = "...")]` | another name of the property in the file |
+| `[Setting(DefaultValue = ...)]` | the value when the file has none |
+| `[Setting(Protected = true)]` | the string is encrypted in the file with ASP.NET Core Data Protection; set `DataProtector` in the provider options |
+| `[Setting(EncryptionPassphrase = "...")]` | the string is encrypted with a passphrase in the code (the Structr format, for existing files only) |
 
 Settings are cached and read again when the file changes. Turn the cache off with
 `AddJson<T>(path, o => o.Cache = false)`.

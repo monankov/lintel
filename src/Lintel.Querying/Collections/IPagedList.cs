@@ -1,4 +1,4 @@
-namespace Lintel.Collections;
+namespace Lintel.Querying;
 
 /// <summary>
 /// A read-only page of items with paging metadata. Implemented by <see cref="PagedList{T}"/>.

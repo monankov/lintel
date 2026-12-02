@@ -1,4 +1,4 @@
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Marker interface for a notice (an event published to any number of handlers).

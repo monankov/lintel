@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
-using Lintel.Notices.Internal;
+using Lintel.Operations.Notices.Internal;
 
-namespace Lintel.Notices;
+namespace Lintel.Operations.Notices;
 
 /// <summary>
 /// Default implementation of <see cref="INoticePublisher"/> that resolves handlers from an

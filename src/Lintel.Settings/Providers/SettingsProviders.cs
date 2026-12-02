@@ -163,7 +163,7 @@ public class XmlSettingsProvider<TSettings> : FileSettingsProvider<TSettings>
 }
 
 /// <summary>
-/// Keeps settings in memory (tests, defaults). <see cref="OptionAttribute"/> has no effect.
+/// Keeps settings in memory (tests, defaults). <see cref="SettingAttribute"/> has no effect.
 /// </summary>
 /// <typeparam name="TSettings">The settings type.</typeparam>
 public class InMemorySettingsProvider<TSettings> : SettingsProvider<TSettings>

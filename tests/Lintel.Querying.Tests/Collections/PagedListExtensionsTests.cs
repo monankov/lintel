@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Lintel.Collections;
+using Lintel.Querying;
 
 namespace Lintel.Querying.Tests.Collections;
 
@@ -8,11 +8,11 @@ public class PagedListExtensionsTests
     private static readonly int[] _numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
     [Fact]
-    public void ToPagedList_with_total_items_uses_items_as_page()
+    public void AsPagedList_uses_items_as_the_page()
     {
         List<int> page = [4, 5, 6];
 
-        var result = page.ToPagedList(totalItems: 10, pageNumber: 2, pageSize: 3);
+        var result = page.AsPagedList(totalItems: 10, pageNumber: 2, pageSize: 3);
 
         result.Should().Equal(page);
         result.TotalItems.Should().Be(10);

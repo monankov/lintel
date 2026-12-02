@@ -69,7 +69,7 @@ Filters run in the order they are registered.
 ## Notices
 
 ```csharp
-using Lintel.Notices;
+using Lintel.Operations.Notices;
 
 public sealed class OrderPaid : INotice
 {

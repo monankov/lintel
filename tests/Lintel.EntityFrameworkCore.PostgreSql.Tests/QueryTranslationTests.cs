@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
 using Lintel.EntityFrameworkCore.PostgreSql.Tests.TestUtils;
 using Lintel.Primitives;
+using Lintel.Querying.Specifications;
 using Lintel.Querying;
-using Lintel.Specifications;
 using Microsoft.EntityFrameworkCore;
 
 namespace Lintel.EntityFrameworkCore.PostgreSql.Tests;

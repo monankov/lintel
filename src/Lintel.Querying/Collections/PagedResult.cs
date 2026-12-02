@@ -1,4 +1,4 @@
-namespace Lintel.Collections;
+namespace Lintel.Querying;
 
 /// <summary>
 /// A serializable page of items with paging metadata, for APIs and caches.

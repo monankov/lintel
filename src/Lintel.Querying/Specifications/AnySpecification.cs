@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Lintel.Specifications;
+namespace Lintel.Querying.Specifications;
 
 /// <summary>
 /// A specification satisfied by any object.

@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Lintel.Specifications.Internal;
+namespace Lintel.Querying.Specifications.Internal;
 
 internal sealed class AndSpecification<T> : Specification<T>
 {

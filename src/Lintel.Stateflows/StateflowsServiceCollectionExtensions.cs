@@ -38,8 +38,6 @@ namespace Microsoft.Extensions.DependencyInjection
     /// </summary>
     public static class StateflowsServiceCollectionExtensions
     {
-        private static readonly Type[] _configurationInterfaces = [typeof(IStateMachineConfiguration<,,>), typeof(IStateMachineConfigurator<,,>)];
-
         /// <summary>
         /// Adds <see cref="IStateMachineProvider"/>, the state machine configurations and the stateflow providers found in
         /// <paramref name="assembliesToScan"/>.
@@ -86,7 +84,7 @@ namespace Microsoft.Extensions.DependencyInjection
                 foreach (var @interface in type.ImplementedInterfaces.Where(i => i.IsGenericType))
                 {
                     var definition = @interface.GetGenericTypeDefinition();
-                    if (_configurationInterfaces.Contains(definition))
+                    if (definition == typeof(IStateMachineConfiguration<,,>))
                     {
                         services.TryAddEnumerable(ServiceDescriptor.Transient(@interface, type));
                     }

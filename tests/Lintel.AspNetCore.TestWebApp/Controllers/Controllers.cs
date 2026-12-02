@@ -3,7 +3,6 @@ using Lintel.AspNetCore.Client.Options;
 using Lintel.AspNetCore.Mvc;
 using Lintel.AspNetCore.Referrer;
 using Lintel.AspNetCore.TestWebApp.Models;
-using Lintel.Collections;
 using Lintel.Querying;
 using Microsoft.AspNetCore.Mvc;
 

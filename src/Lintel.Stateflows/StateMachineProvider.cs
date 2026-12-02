@@ -75,6 +75,6 @@ public class StateMachineProvider : IStateMachineProvider
             await configuration.ConfigureAsync(stateMachine, entity, cancellationToken).ConfigureAwait(false);
         }
 
-        return new StateMachine<TState, TTrigger>(stateMachine);
+        return new StateMachineAdapter<TState, TTrigger>(stateMachine);
     }
 }

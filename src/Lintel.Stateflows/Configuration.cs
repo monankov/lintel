@@ -19,45 +19,12 @@ public interface IStateMachineConfiguration<TEntity, TState, TTrigger>
 }
 
 /// <summary>
-/// The same as <see cref="IStateMachineConfiguration{TEntity, TState, TTrigger}"/>; kept for compatibility with Structr.
-/// </summary>
-/// <typeparam name="TEntity">The type of the entity.</typeparam>
-/// <typeparam name="TState">The type of states.</typeparam>
-/// <typeparam name="TTrigger">The type of triggers.</typeparam>
-public interface IStateMachineConfigurator<TEntity, TState, TTrigger> : IStateMachineConfiguration<TEntity, TState, TTrigger>;
-
-/// <summary>
 /// Base class for synchronous state machine configurations.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity.</typeparam>
 /// <typeparam name="TState">The type of states.</typeparam>
 /// <typeparam name="TTrigger">The type of triggers.</typeparam>
 public abstract class StateMachineConfiguration<TEntity, TState, TTrigger> : IStateMachineConfiguration<TEntity, TState, TTrigger>
-{
-    Task IStateMachineConfiguration<TEntity, TState, TTrigger>.ConfigureAsync(Stateless.StateMachine<TState, TTrigger> stateMachine,
-        TEntity entity,
-        CancellationToken cancellationToken)
-    {
-        Configure(stateMachine, entity);
-        return Task.CompletedTask;
-    }
-
-    /// <summary>
-    /// Configures <paramref name="stateMachine"/> for <paramref name="entity"/>.
-    /// </summary>
-    /// <param name="stateMachine">The machine to configure.</param>
-    /// <param name="entity">The entity.</param>
-    protected abstract void Configure(Stateless.StateMachine<TState, TTrigger> stateMachine, TEntity entity);
-}
-
-/// <summary>
-/// Base class for synchronous state machine configurators; the same as
-/// <see cref="StateMachineConfiguration{TEntity, TState, TTrigger}"/>, kept for compatibility with Structr.
-/// </summary>
-/// <typeparam name="TEntity">The type of the entity.</typeparam>
-/// <typeparam name="TState">The type of states.</typeparam>
-/// <typeparam name="TTrigger">The type of triggers.</typeparam>
-public abstract class StateMachineConfigurator<TEntity, TState, TTrigger> : IStateMachineConfigurator<TEntity, TState, TTrigger>
 {
     Task IStateMachineConfiguration<TEntity, TState, TTrigger>.ConfigureAsync(Stateless.StateMachine<TState, TTrigger> stateMachine,
         TEntity entity,

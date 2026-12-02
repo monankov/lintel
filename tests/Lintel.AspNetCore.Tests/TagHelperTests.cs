@@ -1,6 +1,5 @@
 using Lintel.AspNetCore.TagHelpers;
 using Lintel.AspNetCore.Tests.TestUtils;
-using Lintel.Collections;
 using Lintel.Querying;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.AspNetCore.Routing;

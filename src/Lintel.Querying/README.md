@@ -14,7 +14,7 @@ dotnet add package Lintel.Querying
 A specification is a named, reusable condition. Combine specifications with `&`, `|` and `!`:
 
 ```csharp
-using Lintel.Specifications;
+using Lintel.Querying.Specifications;
 
 public sealed class ActiveCustomers : Specification<Customer>
 {
@@ -37,7 +37,7 @@ bool ok = specification.IsSatisfiedBy(customer);                         // chec
 ## Paged lists
 
 ```csharp
-using Lintel.Collections;
+using Lintel.Querying;
 
 PagedList<Customer> page = customers.OrderBy(c => c.Name).ToPagedList(pageNumber: 2, pageSize: 20);
 

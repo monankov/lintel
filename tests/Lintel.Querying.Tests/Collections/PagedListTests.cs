@@ -1,4 +1,4 @@
-using Lintel.Collections;
+using Lintel.Querying;
 
 namespace Lintel.Querying.Tests.Collections;
 

@@ -1,4 +1,4 @@
-using Lintel.Collections;
+using Lintel.Querying;
 using Microsoft.EntityFrameworkCore;
 
 namespace Lintel.EntityFrameworkCore;
@@ -12,7 +12,7 @@ public static class QueryableExtensions
     /// Takes the page <paramref name="pageNumber"/> out of the query, executing a count query and a page query.
     /// </summary>
     /// <remarks>
-    /// Same rules as the synchronous <c>ToPagedList</c> from <c>Lintel.Collections</c>: an empty result gives
+    /// Same rules as the synchronous <c>ToPagedList</c> from <c>Lintel.Querying</c>: an empty result gives
     /// <see cref="PagedList.Empty{T}"/>, a <paramref name="pageSize"/> of 0 or less puts all items on one page.
     /// Order the query for the pages to be stable.
     /// </remarks>

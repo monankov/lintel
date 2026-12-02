@@ -8,8 +8,28 @@ they are marked **Breaking**.
 
 ## [Unreleased]
 
+API review before 1.0. Most changes only need a search and replace; see
+[docs/migration-from-structr.md](https://github.com/monankov/lintel/blob/main/docs/migration-from-structr.md).
+
 ### Changed
 
+- **Breaking:** namespaces start with the package name. `Lintel.Notices` → `Lintel.Operations.Notices`,
+  `Lintel.Collections` → `Lintel.Querying`, `Lintel.Specifications` → `Lintel.Querying.Specifications`.
+- **Breaking** (`Lintel.Settings`): the API uses "settings" names, so it is not confused with `IConfiguration` of
+  ASP.NET Core: `AddConfiguration()` → `AddSettings()`, `IConfiguration<T>.Settings` → `ISettings<T>.Value`,
+  `IConfigurator<T>.Configure(...)` → `ISettingsWriter<T>.Update(...)`, `[Option]` → `[Setting]`,
+  `ConfigurationServiceBuilder` → `SettingsServiceBuilder`. The classes `Configuration<T>`, `Configurator<T>` and
+  `ConfigurationOptions<T>` are internal.
+- **Breaking** (`Lintel.Stateflows`): `StateMachineConfigurator` and `IStateMachineConfigurator` are removed; use
+  `StateMachineConfiguration` and `IStateMachineConfiguration`. The wrapper class `StateMachine<TState, TTrigger>` is
+  internal, so it does not conflict with `Stateless.StateMachine`; use `IStateMachine<TState, TTrigger>`.
+- **Breaking** (`Lintel.Querying`): `items.ToPagedList(totalItems, pageNumber, pageSize)` is now
+  `items.AsPagedList(totalItems, pageNumber, pageSize)`, so it is not confused with `ToPagedList(pageNumber, pageSize)`.
+- **Breaking** (`Lintel.Querying`): `ThenBy(propertyName, order)` works only on a sorted sequence or query
+  (`IOrderedEnumerable`, `IOrderedQueryable`), as the other `ThenBy` methods. The compiler finds a missing `OrderBy`.
+- **Breaking** (`Lintel.Domain`): `ValueObject<T>` is abstract, and the `CachedHashCode` field of `Entity` is private.
+- **Breaking** (`Lintel.Primitives`): `HierarchyId` does not change. `Move(oldRoot, newRoot)` is replaced by
+  `GetReparentedValue(oldRoot, newRoot)`, which returns a new path.
 - The package READMEs on nuget.org link to the GitHub repository and the list of packages.
 
 ## [0.3.0] - 2026-12-02

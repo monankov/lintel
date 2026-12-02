@@ -68,6 +68,12 @@ dotnet_style_collection_initializer = true:suggestion
 dotnet_style_explicit_tuple_names = true:suggestion
 # Namespaces group by feature, not by package (Lintel.Notices lives in Lintel.Operations): IDE0130 is off.
 dotnet_style_namespace_match_folder = false
+
+# PublicApiAnalyzers: RS0026/RS0027 forbid the overload style used across the packages and ASP.NET Core itself
+# (AddJson(path, Action<T>? configure = null) next to AddJson(path, Action<IServiceProvider, T> configure)).
+# Breaking changes are caught by package validation instead (see CONTRIBUTING.md).
+dotnet_diagnostic.RS0026.severity = none
+dotnet_diagnostic.RS0027.severity = none
 dotnet_style_null_propagation = true:suggestion
 dotnet_style_object_initializer = true:suggestion
 dotnet_style_operator_placement_when_wrapping = beginning_of_line

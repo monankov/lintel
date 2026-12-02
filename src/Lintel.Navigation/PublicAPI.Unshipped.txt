@@ -1,0 +1,68 @@
+#nullable enable
+Lintel.Navigation.BreadcrumbNavigation<TNavigationItem>
+Lintel.Navigation.BreadcrumbNavigation<TNavigationItem>.Active.get -> TNavigationItem?
+Lintel.Navigation.BreadcrumbNavigation<TNavigationItem>.BreadcrumbNavigation(Lintel.Navigation.INavigationBuilder<TNavigationItem!>! builder) -> void
+Lintel.Navigation.BreadcrumbNavigation<TNavigationItem>.GetEnumerator() -> System.Collections.Generic.IEnumerator<TNavigationItem!>!
+Lintel.Navigation.IBreadcrumbNavigation<TNavigationItem>
+Lintel.Navigation.IBreadcrumbNavigation<TNavigationItem>.Active.get -> TNavigationItem?
+Lintel.Navigation.INavigation<TNavigationItem>
+Lintel.Navigation.INavigation<TNavigationItem>.Active.get -> TNavigationItem?
+Lintel.Navigation.INavigationBuilder<TNavigationItem>
+Lintel.Navigation.INavigationBuilder<TNavigationItem>.BuildNavigation() -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.INavigationCache
+Lintel.Navigation.INavigationCache.GetOrAdd<TNavigationItem>(System.Func<System.Collections.Generic.IEnumerable<TNavigationItem!>!>! factory) -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.INavigationProvider<TNavigationItem>
+Lintel.Navigation.INavigationProvider<TNavigationItem>.CreateNavigation() -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.Navigation<TNavigationItem>
+Lintel.Navigation.Navigation<TNavigationItem>.Active.get -> TNavigationItem?
+Lintel.Navigation.Navigation<TNavigationItem>.GetEnumerator() -> System.Collections.Generic.IEnumerator<TNavigationItem!>!
+Lintel.Navigation.Navigation<TNavigationItem>.Navigation(Lintel.Navigation.INavigationBuilder<TNavigationItem!>! builder) -> void
+Lintel.Navigation.NavigationItem<TNavigationItem>
+Lintel.Navigation.NavigationItem<TNavigationItem>.AddChild(TNavigationItem! child) -> void
+Lintel.Navigation.NavigationItem<TNavigationItem>.Ancestors.get -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.NavigationItem<TNavigationItem>.Children.get -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.NavigationItem<TNavigationItem>.Descendants.get -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.NavigationItem<TNavigationItem>.Equals(TNavigationItem? other) -> bool
+Lintel.Navigation.NavigationItem<TNavigationItem>.HasActiveAncestor.get -> bool
+Lintel.Navigation.NavigationItem<TNavigationItem>.HasActiveChild.get -> bool
+Lintel.Navigation.NavigationItem<TNavigationItem>.HasActiveDescendant.get -> bool
+Lintel.Navigation.NavigationItem<TNavigationItem>.HasChildren.get -> bool
+Lintel.Navigation.NavigationItem<TNavigationItem>.Id.get -> string?
+Lintel.Navigation.NavigationItem<TNavigationItem>.Id.set -> void
+Lintel.Navigation.NavigationItem<TNavigationItem>.IsActive.get -> bool
+Lintel.Navigation.NavigationItem<TNavigationItem>.NavigationItem() -> void
+Lintel.Navigation.NavigationItem<TNavigationItem>.Parent.get -> TNavigationItem?
+Lintel.Navigation.NavigationItem<TNavigationItem>.RemoveChild(TNavigationItem! child) -> void
+Lintel.Navigation.NavigationItem<TNavigationItem>.ResourceName.get -> string?
+Lintel.Navigation.NavigationItem<TNavigationItem>.ResourceName.set -> void
+Lintel.Navigation.NavigationItem<TNavigationItem>.Title.get -> string?
+Lintel.Navigation.NavigationItem<TNavigationItem>.Title.set -> void
+Lintel.Navigation.NavigationOptions<TNavigationItem>
+Lintel.Navigation.NavigationOptions<TNavigationItem>.EnableCaching.get -> bool
+Lintel.Navigation.NavigationOptions<TNavigationItem>.EnableCaching.set -> void
+Lintel.Navigation.NavigationOptions<TNavigationItem>.ItemActivator.get -> System.Func<TNavigationItem!, bool>?
+Lintel.Navigation.NavigationOptions<TNavigationItem>.ItemActivator.set -> void
+Lintel.Navigation.NavigationOptions<TNavigationItem>.ItemFilter.get -> System.Func<TNavigationItem!, bool>?
+Lintel.Navigation.NavigationOptions<TNavigationItem>.ItemFilter.set -> void
+Lintel.Navigation.NavigationOptions<TNavigationItem>.NavigationOptions() -> void
+Lintel.Navigation.NavigationOptions<TNavigationItem>.ResourceType.get -> System.Type?
+Lintel.Navigation.NavigationOptions<TNavigationItem>.ResourceType.set -> void
+Lintel.Navigation.NavigationServiceBuilder
+Lintel.Navigation.NavigationServiceBuilder.NavigationServiceBuilder(Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
+Lintel.Navigation.NavigationServiceBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Lintel.Navigation.Providers.JsonNavigationProvider<TNavigationItem>
+Lintel.Navigation.Providers.JsonNavigationProvider<TNavigationItem>.CreateNavigation() -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.Providers.JsonNavigationProvider<TNavigationItem>.JsonNavigationProvider(string! path) -> void
+Lintel.Navigation.Providers.XmlNavigationProvider<TNavigationItem>
+Lintel.Navigation.Providers.XmlNavigationProvider<TNavigationItem>.CreateNavigation() -> System.Collections.Generic.IEnumerable<TNavigationItem!>!
+Lintel.Navigation.Providers.XmlNavigationProvider<TNavigationItem>.XmlNavigationProvider(string! path) -> void
+Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions
+override Lintel.Navigation.NavigationItem<TNavigationItem>.Equals(object? obj) -> bool
+override Lintel.Navigation.NavigationItem<TNavigationItem>.GetHashCode() -> int
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddJson<TNavigationItem>(this Lintel.Navigation.NavigationServiceBuilder! builder, string! path, System.Action<Lintel.Navigation.NavigationOptions<TNavigationItem!>!>? configure = null) -> Lintel.Navigation.NavigationServiceBuilder!
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddJson<TNavigationItem>(this Lintel.Navigation.NavigationServiceBuilder! builder, string! path, System.Action<System.IServiceProvider!, Lintel.Navigation.NavigationOptions<TNavigationItem!>!>? configure) -> Lintel.Navigation.NavigationServiceBuilder!
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddNavigation(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Lintel.Navigation.NavigationServiceBuilder!
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddProvider<TNavigationItem>(this Lintel.Navigation.NavigationServiceBuilder! builder, Lintel.Navigation.INavigationProvider<TNavigationItem!>! provider, System.Action<Lintel.Navigation.NavigationOptions<TNavigationItem!>!>? configure = null) -> Lintel.Navigation.NavigationServiceBuilder!
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddProvider<TNavigationItem>(this Lintel.Navigation.NavigationServiceBuilder! builder, Lintel.Navigation.INavigationProvider<TNavigationItem!>! provider, System.Action<System.IServiceProvider!, Lintel.Navigation.NavigationOptions<TNavigationItem!>!>? configure) -> Lintel.Navigation.NavigationServiceBuilder!
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddXml<TNavigationItem>(this Lintel.Navigation.NavigationServiceBuilder! builder, string! path, System.Action<Lintel.Navigation.NavigationOptions<TNavigationItem!>!>? configure = null) -> Lintel.Navigation.NavigationServiceBuilder!
+static Microsoft.Extensions.DependencyInjection.NavigationServiceCollectionExtensions.AddXml<TNavigationItem>(this Lintel.Navigation.NavigationServiceBuilder! builder, string! path, System.Action<System.IServiceProvider!, Lintel.Navigation.NavigationOptions<TNavigationItem!>!>? configure) -> Lintel.Navigation.NavigationServiceBuilder!

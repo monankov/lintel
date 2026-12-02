@@ -1,0 +1,104 @@
+#nullable enable
+abstract Lintel.Querying.Specifications.Specification<T>.ToExpression() -> System.Linq.Expressions.Expression<System.Func<T, bool>!>!
+Lintel.Querying.EnumerableSortingExtensions
+Lintel.Querying.IPagedEnumerable
+Lintel.Querying.IPagedEnumerable.FirstItemOnPage.get -> int
+Lintel.Querying.IPagedEnumerable.HasNextPage.get -> bool
+Lintel.Querying.IPagedEnumerable.HasPreviousPage.get -> bool
+Lintel.Querying.IPagedEnumerable.IsFirstPage.get -> bool
+Lintel.Querying.IPagedEnumerable.IsLastPage.get -> bool
+Lintel.Querying.IPagedEnumerable.LastItemOnPage.get -> int
+Lintel.Querying.IPagedEnumerable.PageNumber.get -> int
+Lintel.Querying.IPagedEnumerable.PageSize.get -> int
+Lintel.Querying.IPagedEnumerable.TotalItems.get -> int
+Lintel.Querying.IPagedEnumerable.TotalPages.get -> int
+Lintel.Querying.IPagedList<T>
+Lintel.Querying.PagedList
+Lintel.Querying.PagedList<T>
+Lintel.Querying.PagedList<T>.Count.get -> int
+Lintel.Querying.PagedList<T>.FirstItemOnPage.get -> int
+Lintel.Querying.PagedList<T>.GetEnumerator() -> System.Collections.Generic.IEnumerator<T>!
+Lintel.Querying.PagedList<T>.HasNextPage.get -> bool
+Lintel.Querying.PagedList<T>.HasPreviousPage.get -> bool
+Lintel.Querying.PagedList<T>.IsFirstPage.get -> bool
+Lintel.Querying.PagedList<T>.IsLastPage.get -> bool
+Lintel.Querying.PagedList<T>.LastItemOnPage.get -> int
+Lintel.Querying.PagedList<T>.Map<TResult>(System.Func<T, TResult>! selector) -> Lintel.Querying.PagedList<TResult>!
+Lintel.Querying.PagedList<T>.PagedList(System.Collections.Generic.IEnumerable<T>! items, int totalItems, int pageNumber, int pageSize) -> void
+Lintel.Querying.PagedList<T>.PageNumber.get -> int
+Lintel.Querying.PagedList<T>.PageSize.get -> int
+Lintel.Querying.PagedList<T>.this[int index].get -> T
+Lintel.Querying.PagedList<T>.TotalItems.get -> int
+Lintel.Querying.PagedList<T>.TotalPages.get -> int
+Lintel.Querying.PagedListExtensions
+Lintel.Querying.PagedResult<T>
+Lintel.Querying.PagedResult<T>.<Clone>$() -> Lintel.Querying.PagedResult<T>!
+Lintel.Querying.PagedResult<T>.Deconstruct(out System.Collections.Generic.IReadOnlyList<T>! Items, out int TotalItems, out int PageNumber, out int PageSize) -> void
+Lintel.Querying.PagedResult<T>.Equals(Lintel.Querying.PagedResult<T>? other) -> bool
+Lintel.Querying.PagedResult<T>.Items.get -> System.Collections.Generic.IReadOnlyList<T>!
+Lintel.Querying.PagedResult<T>.Items.init -> void
+Lintel.Querying.PagedResult<T>.PagedResult(System.Collections.Generic.IReadOnlyList<T>! Items, int TotalItems, int PageNumber, int PageSize) -> void
+Lintel.Querying.PagedResult<T>.PageNumber.get -> int
+Lintel.Querying.PagedResult<T>.PageNumber.init -> void
+Lintel.Querying.PagedResult<T>.PageSize.get -> int
+Lintel.Querying.PagedResult<T>.PageSize.init -> void
+Lintel.Querying.PagedResult<T>.TotalItems.get -> int
+Lintel.Querying.PagedResult<T>.TotalItems.init -> void
+Lintel.Querying.QueryableSortingExtensions
+Lintel.Querying.SortOrder
+Lintel.Querying.SortOrder.Asc = 0 -> Lintel.Querying.SortOrder
+Lintel.Querying.SortOrder.Desc = 1 -> Lintel.Querying.SortOrder
+Lintel.Querying.Specifications.AnySpecification<T>
+Lintel.Querying.Specifications.AnySpecification<T>.AnySpecification() -> void
+Lintel.Querying.Specifications.NoneSpecification<T>
+Lintel.Querying.Specifications.NoneSpecification<T>.NoneSpecification() -> void
+Lintel.Querying.Specifications.Specification<T>
+Lintel.Querying.Specifications.Specification<T>.IsSatisfiedBy(T candidate) -> bool
+Lintel.Querying.Specifications.Specification<T>.Specification() -> void
+Lintel.Querying.Specifications.Specification<T>.ToFunc() -> System.Func<T, bool>!
+Lintel.Querying.Specifications.SpecificationExtensions
+override Lintel.Querying.PagedResult<T>.Equals(object? obj) -> bool
+override Lintel.Querying.PagedResult<T>.GetHashCode() -> int
+override Lintel.Querying.PagedResult<T>.ToString() -> string!
+override Lintel.Querying.Specifications.AnySpecification<T>.Equals(object? obj) -> bool
+override Lintel.Querying.Specifications.AnySpecification<T>.GetHashCode() -> int
+override Lintel.Querying.Specifications.AnySpecification<T>.ToExpression() -> System.Linq.Expressions.Expression<System.Func<T, bool>!>!
+override Lintel.Querying.Specifications.NoneSpecification<T>.Equals(object? obj) -> bool
+override Lintel.Querying.Specifications.NoneSpecification<T>.GetHashCode() -> int
+override Lintel.Querying.Specifications.NoneSpecification<T>.ToExpression() -> System.Linq.Expressions.Expression<System.Func<T, bool>!>!
+static Lintel.Querying.EnumerableSortingExtensions.OrderBy<T>(this System.Collections.Generic.IEnumerable<T>! source, string! propertyName) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.EnumerableSortingExtensions.OrderBy<T>(this System.Collections.Generic.IEnumerable<T>! source, string! propertyName, Lintel.Querying.SortOrder order) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.EnumerableSortingExtensions.OrderBy<T>(this System.Collections.Generic.IEnumerable<T>! source, System.Collections.Generic.IReadOnlyDictionary<string!, Lintel.Querying.SortOrder>! sort) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.EnumerableSortingExtensions.OrderByDescending<T>(this System.Collections.Generic.IEnumerable<T>! source, string! propertyName) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.EnumerableSortingExtensions.ThenBy<T>(this System.Linq.IOrderedEnumerable<T>! source, string! propertyName) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.EnumerableSortingExtensions.ThenBy<T>(this System.Linq.IOrderedEnumerable<T>! source, string! propertyName, Lintel.Querying.SortOrder order) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.EnumerableSortingExtensions.ThenByDescending<T>(this System.Linq.IOrderedEnumerable<T>! source, string! propertyName) -> System.Linq.IOrderedEnumerable<T>!
+static Lintel.Querying.PagedList.Empty<T>() -> Lintel.Querying.PagedList<T>!
+static Lintel.Querying.PagedListExtensions.AsPagedList<T>(this System.Collections.Generic.IEnumerable<T>! items, int totalItems, int pageNumber, int pageSize) -> Lintel.Querying.PagedList<T>!
+static Lintel.Querying.PagedListExtensions.ToPagedList<T>(this Lintel.Querying.PagedResult<T>! source) -> Lintel.Querying.PagedList<T>!
+static Lintel.Querying.PagedListExtensions.ToPagedList<T>(this System.Collections.Generic.IEnumerable<T>! source, int pageNumber, int pageSize) -> Lintel.Querying.PagedList<T>!
+static Lintel.Querying.PagedListExtensions.ToPagedList<T>(this System.Linq.IQueryable<T>! source, int pageNumber, int pageSize) -> Lintel.Querying.PagedList<T>!
+static Lintel.Querying.PagedListExtensions.ToPagedList<TDestination>(this Lintel.Querying.IPagedEnumerable! source, System.Collections.Generic.IEnumerable<TDestination>! destination) -> Lintel.Querying.PagedList<TDestination>!
+static Lintel.Querying.PagedListExtensions.ToPagedResult<T>(this Lintel.Querying.IPagedList<T>! source) -> Lintel.Querying.PagedResult<T>!
+static Lintel.Querying.PagedResult<T>.operator !=(Lintel.Querying.PagedResult<T>? left, Lintel.Querying.PagedResult<T>? right) -> bool
+static Lintel.Querying.PagedResult<T>.operator ==(Lintel.Querying.PagedResult<T>? left, Lintel.Querying.PagedResult<T>? right) -> bool
+static Lintel.Querying.QueryableSortingExtensions.OrderBy<T>(this System.Linq.IQueryable<T>! query, string! propertyName) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.QueryableSortingExtensions.OrderBy<T>(this System.Linq.IQueryable<T>! query, string! propertyName, Lintel.Querying.SortOrder order) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.QueryableSortingExtensions.OrderBy<T>(this System.Linq.IQueryable<T>! query, System.Collections.Generic.IReadOnlyDictionary<string!, Lintel.Querying.SortOrder>! sort) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.QueryableSortingExtensions.OrderByDescending<T>(this System.Linq.IQueryable<T>! query, string! propertyName) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.QueryableSortingExtensions.ThenBy<T>(this System.Linq.IOrderedQueryable<T>! query, string! propertyName) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.QueryableSortingExtensions.ThenBy<T>(this System.Linq.IOrderedQueryable<T>! query, string! propertyName, Lintel.Querying.SortOrder order) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.QueryableSortingExtensions.ThenByDescending<T>(this System.Linq.IOrderedQueryable<T>! query, string! propertyName) -> System.Linq.IOrderedQueryable<T>!
+static Lintel.Querying.Specifications.Specification<T>.BitwiseAnd(Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.Specification<T>.BitwiseOr(Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.Specification<T>.LogicalNot(Lintel.Querying.Specifications.Specification<T>! specification) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.Specification<T>.operator !(Lintel.Querying.Specifications.Specification<T>! specification) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.Specification<T>.operator &(Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.Specification<T>.operator |(Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.And<T>(this Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.AndNot<T>(this Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.Not<T>(this Lintel.Querying.Specifications.Specification<T>! specification) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.Or<T>(this Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.OrNot<T>(this Lintel.Querying.Specifications.Specification<T>! left, Lintel.Querying.Specifications.Specification<T>! right) -> Lintel.Querying.Specifications.Specification<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.Where<T>(this System.Collections.Generic.IEnumerable<T>! source, Lintel.Querying.Specifications.Specification<T>! specification) -> System.Collections.Generic.IEnumerable<T>!
+static Lintel.Querying.Specifications.SpecificationExtensions.Where<T>(this System.Linq.IQueryable<T>! source, Lintel.Querying.Specifications.Specification<T>! specification) -> System.Linq.IQueryable<T>!

@@ -80,4 +80,4 @@ Use it from the first migration: a project that already has timestamp migrations
 
 ## Lintel
 
-Lintel is a set of small libraries for .NET 10 applications. See the other `Lintel.*` packages.
+[Lintel](https://github.com/monankov/lintel) is a set of small libraries for .NET 10 applications. See the other [`Lintel.*` packages](https://github.com/monankov/lintel#packages).

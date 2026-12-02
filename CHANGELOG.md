@@ -8,6 +8,10 @@ they are marked **Breaking**.
 
 ## [Unreleased]
 
+### Changed
+
+- The package READMEs on nuget.org link to the GitHub repository and the list of packages.
+
 ## [0.3.0] - 2026-12-02
 
 ### Changed

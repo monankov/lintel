@@ -26,7 +26,7 @@
          (dotnet pack -p:ApiCompatGenerateSuppressionFile=true). After a release, set the baseline to the new version
          and delete the suppression files. See CONTRIBUTING.md, "Releasing". -->
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>0.3.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
 
     <MinVerTagPrefix>v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>

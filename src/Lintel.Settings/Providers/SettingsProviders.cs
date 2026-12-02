@@ -31,7 +31,7 @@ public abstract class FileSettingsProvider<TSettings> : SettingsProvider<TSettin
     protected string Path { get; }
 
     /// <inheritdoc />
-    protected override void LogFirstAccess()
+    protected override void RememberStorageState()
     {
         ValidatePathOrThrow();
         _lastModifiedTime = File.GetLastWriteTimeUtc(Path);
@@ -192,7 +192,7 @@ public class InMemorySettingsProvider<TSettings> : SettingsProvider<TSettings>
     protected override TSettings LoadSettings() => _settings;
 
     /// <inheritdoc />
-    protected override void LogFirstAccess()
+    protected override void RememberStorageState()
     {
     }
 

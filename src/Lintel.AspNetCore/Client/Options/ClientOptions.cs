@@ -8,12 +8,12 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Lintel.AspNetCore.Client.Options;
 
 /// <summary>
-/// Settings of client options.
+/// Options of <see cref="ClientOptionProvider"/>: <c>services.AddClientOptions(o =&gt; o.KeyDelimiter = "-")</c>.
 /// </summary>
-public static class ClientOptionDefaults
+public class ClientOptionOptions
 {
     /// <summary>The separator of key parts: <c>area.controller.action</c>. Defaults to <c>.</c>.</summary>
-    public static string Delimiter { get; set; } = ".";
+    public string KeyDelimiter { get; set; } = ".";
 }
 
 /// <summary>
@@ -24,7 +24,7 @@ public interface IClientOptionProvider
     /// <summary>Adds or replaces options under <paramref name="key"/>.</summary>
     /// <param name="key">The key, usually built by <see cref="BuildClientOptionsKey"/>.</param>
     /// <param name="options">The options.</param>
-    void AddClientOptions(string key, Dictionary<string, object?> options);
+    void AddClientOptions(string key, IReadOnlyDictionary<string, object?> options);
 
     /// <summary>Returns the options under <paramref name="key"/>.</summary>
     /// <param name="key">The key.</param>
@@ -49,24 +49,38 @@ public class ClientOptionProvider : IClientOptionProvider
     private static readonly object _key = typeof(IClientOptionProvider);
 
     private readonly IHttpContextAccessor _contextAccessor;
+    private readonly ClientOptionOptions _options;
+
+    /// <summary>
+    /// Initializes the provider with default <see cref="ClientOptionOptions"/>.
+    /// </summary>
+    /// <param name="contextAccessor">The HTTP context accessor.</param>
+    /// <exception cref="ArgumentNullException">If <paramref name="contextAccessor"/> is <see langword="null"/>.</exception>
+    public ClientOptionProvider(IHttpContextAccessor contextAccessor)
+        : this(contextAccessor, Microsoft.Extensions.Options.Options.Create(new ClientOptionOptions()))
+    {
+    }
 
     /// <summary>
     /// Initializes the provider.
     /// </summary>
     /// <param name="contextAccessor">The HTTP context accessor.</param>
-    /// <exception cref="ArgumentNullException">If <paramref name="contextAccessor"/> is <see langword="null"/>.</exception>
-    public ClientOptionProvider(IHttpContextAccessor contextAccessor)
+    /// <param name="options">The options.</param>
+    /// <exception cref="ArgumentNullException">If any argument is <see langword="null"/>.</exception>
+    public ClientOptionProvider(IHttpContextAccessor contextAccessor, Microsoft.Extensions.Options.IOptions<ClientOptionOptions> options)
     {
         ArgumentNullException.ThrowIfNull(contextAccessor);
+        ArgumentNullException.ThrowIfNull(options);
 
         _contextAccessor = contextAccessor;
+        _options = options.Value;
     }
 
     /// <inheritdoc />
     /// <exception cref="ArgumentException">If <paramref name="key"/> is empty.</exception>
     /// <exception cref="ArgumentNullException">If <paramref name="options"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentOutOfRangeException">If <paramref name="options"/> is empty.</exception>
-    public void AddClientOptions(string key, Dictionary<string, object?> options)
+    public void AddClientOptions(string key, IReadOnlyDictionary<string, object?> options)
     {
         ArgumentException.ThrowIfNullOrEmpty(key);
         ArgumentNullException.ThrowIfNull(options);
@@ -130,7 +144,7 @@ public class ClientOptionProvider : IClientOptionProvider
             throw new InvalidOperationException("Cannot build a client options key: the route has neither controller and action nor page.");
         }
 
-        return string.Join(ClientOptionDefaults.Delimiter, parts.Select(ToKebabCase));
+        return string.Join(_options.KeyDelimiter, parts.Select(ToKebabCase));
     }
 
     private Dictionary<string, object?> GetOptions(string key)
@@ -202,7 +216,7 @@ public static class ClientOptionControllerExtensions
     /// <summary>Adds options under the key of the current action.</summary>
     /// <param name="controller">The controller.</param>
     /// <param name="options">The options.</param>
-    public static void AddClientOptions(this Controller controller, Dictionary<string, object?> options)
+    public static void AddClientOptions(this Controller controller, IReadOnlyDictionary<string, object?> options)
         => controller.AddClientOptions(GetKey(controller), options);
 
     /// <summary>Adds options under <paramref name="key"/>.</summary>
@@ -210,7 +224,7 @@ public static class ClientOptionControllerExtensions
     /// <param name="key">The key.</param>
     /// <param name="options">The options.</param>
     /// <exception cref="ArgumentNullException">If <paramref name="controller"/> is <see langword="null"/>.</exception>
-    public static void AddClientOptions(this Controller controller, string key, Dictionary<string, object?> options)
+    public static void AddClientOptions(this Controller controller, string key, IReadOnlyDictionary<string, object?> options)
     {
         ArgumentNullException.ThrowIfNull(controller);
 

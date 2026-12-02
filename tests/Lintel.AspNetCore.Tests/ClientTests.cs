@@ -131,7 +131,7 @@ public class ClientTests
     {
         var (_, services) = Request();
 
-        var act = () => services.GetRequiredService<IClientOptionProvider>().AddClientOptions("k", []);
+        var act = () => services.GetRequiredService<IClientOptionProvider>().AddClientOptions("k", new Dictionary<string, object?>());
 
         act.Should().Throw<ArgumentOutOfRangeException>();
     }

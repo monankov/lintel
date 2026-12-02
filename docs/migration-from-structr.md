@@ -140,7 +140,9 @@ Behavior:
 ### Lintel.DataAnnotations
 
 `using Structr.AspNetCore.Validation;` → `using Lintel.DataAnnotations;`. Attribute names, constructors, message
-templates and client parameters are the same. The package does not depend on ASP.NET Core any more.
+templates and client parameters are the same, except one spelling: **Breaking:** `RegExMatch` is `RegexMatch` now
+(`Operator.RegexMatch`, `Operator.NotRegexMatch`, `[RequiredIfRegexMatch]`, `[RequiredIfNotRegexMatch]`). The value
+sent to the client is still `RegExMatch`, so validation scripts do not change. The package does not depend on ASP.NET Core any more.
 `AddAspNetCoreValidation()` (client-side adapters) is in `Lintel.AspNetCore`.
 
 Behavior:
@@ -155,6 +157,7 @@ Behavior:
 
 - The namespaces `Structr.AspNetCore.Http`, `.Referrer`, `.Rewrite`, `.Routing`, `.TagHelpers`, `.Mvc` become
   `Lintel.AspNetCore.*` with the same names.
+- **Breaking:** `ClientOptionDefaults.Delimiter = "-"` is now `services.AddClientOptions(o => o.KeyDelimiter = "-")`.
 - **Breaking:** `HttpContext.GetIpAddress()` is removed; use `GetClientIpAddress()?.ToString()` from `Lintel.AspNetCore.Security` (the same value).
 - `ClientAlertResult` and `ClientOptionControllerExtensions` were in `Microsoft.AspNetCore.Mvc`; now they are in
   `Lintel.AspNetCore.Client.Alerts` and `Lintel.AspNetCore.Client.Options`.
@@ -185,6 +188,7 @@ Behavior:
 | `IConfigurator<T>`, `.Configure(s => ...)` | `ISettingsWriter<T>`, `.Update(s => ...)` |
 | `[Option(...)]` | `[Setting(...)]` |
 | `ConfigurationServiceBuilder` | `SettingsServiceBuilder` |
+| your provider: `override void LogFirstAccess()` | `override void RememberStorageState()` |
 
 `AddJson`, `AddXml`, `AddInMemory`, `AddProvider` and the providers keep their names.
 

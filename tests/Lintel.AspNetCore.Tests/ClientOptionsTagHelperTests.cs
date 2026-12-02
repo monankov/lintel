@@ -12,7 +12,7 @@ public class ClientOptionsTagHelperTests
     {
         private readonly Dictionary<string, IReadOnlyDictionary<string, object?>> _options = [];
 
-        public void AddClientOptions(string key, Dictionary<string, object?> options) => _options[key] = options;
+        public void AddClientOptions(string key, IReadOnlyDictionary<string, object?> options) => _options[key] = options;
 
         public IReadOnlyDictionary<string, object?> GetClientOptions(string key) => _options[key];
 
@@ -33,8 +33,8 @@ public class ClientOptionsTagHelperTests
     public void Renders_options_by_key_as_json_script()
     {
         var provider = new DictionaryOptionProvider();
-        provider.AddClientOptions("orders.index", new() { ["pageSize"] = 20, ["filter"] = new { ShowArchived = true } });
-        provider.AddClientOptions("layout", new() { ["Theme"] = "dark", ["empty"] = null });
+        provider.AddClientOptions("orders.index", new Dictionary<string, object?> { ["pageSize"] = 20, ["filter"] = new { ShowArchived = true } });
+        provider.AddClientOptions("layout", new Dictionary<string, object?> { ["Theme"] = "dark", ["empty"] = null });
 
         Render(provider).Should().Be(
             """<script id="client-options" type="application/json">"""
@@ -46,7 +46,7 @@ public class ClientOptionsTagHelperTests
     public void Values_cannot_close_the_script_element()
     {
         var provider = new DictionaryOptionProvider();
-        provider.AddClientOptions("page", new() { ["title"] = "</script><script>alert(1)</script>" });
+        provider.AddClientOptions("page", new Dictionary<string, object?> { ["title"] = "</script><script>alert(1)</script>" });
 
         Render(provider).Should().NotContain("</script><script>").And.Contain("\\u003C/script\\u003E");
     }

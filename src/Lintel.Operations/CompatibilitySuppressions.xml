@@ -73,6 +73,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>F:Lintel.Operations.VoidResult.TaskValue</Target>
+    <Left>lib/net10.0/Lintel.Operations.dll</Left>
+    <Right>lib/net10.0/Lintel.Operations.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Microsoft.Extensions.DependencyInjection.NoticesServiceCollectionExtensions.AddNotices(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Lintel.Notices.NoticeServiceOptions},System.Reflection.Assembly[])</Target>
     <Left>lib/net10.0/Lintel.Operations.dll</Left>
     <Right>lib/net10.0/Lintel.Operations.dll</Right>

@@ -69,7 +69,7 @@ public class RequiredIfAttribute : ContingentValidationAttribute
     protected override IEnumerable<KeyValuePair<string, object?>> GetClientValidationParameters()
         => base.GetClientValidationParameters().Concat(
         [
-            new("Operator", Operator.ToString()),
+            new("Operator", Operator.ToClientName()),
             new("RelatedPropertyValue", RelatedPropertyExpectedValue),
         ]);
 }
@@ -91,14 +91,14 @@ public class RequiredIfFalseAttribute(string relatedProperty) : RequiredIfAttrib
 /// <summary>Makes the property required when the related property matches a regular expression.</summary>
 /// <param name="relatedProperty">The name of the related property, possibly nested.</param>
 /// <param name="relatedPropertyPattern">The regular expression.</param>
-public class RequiredIfRegExMatchAttribute(string relatedProperty, string relatedPropertyPattern)
-    : RequiredIfAttribute(relatedProperty, Operator.RegExMatch, relatedPropertyPattern);
+public class RequiredIfRegexMatchAttribute(string relatedProperty, string relatedPropertyPattern)
+    : RequiredIfAttribute(relatedProperty, Operator.RegexMatch, relatedPropertyPattern);
 
 /// <summary>Makes the property required when the related property does not match a regular expression.</summary>
 /// <param name="relatedProperty">The name of the related property, possibly nested.</param>
 /// <param name="relatedPropertyPattern">The regular expression.</param>
-public class RequiredIfNotRegExMatchAttribute(string relatedProperty, string relatedPropertyPattern)
-    : RequiredIfAttribute(relatedProperty, Operator.NotRegExMatch, relatedPropertyPattern);
+public class RequiredIfNotRegexMatchAttribute(string relatedProperty, string relatedPropertyPattern)
+    : RequiredIfAttribute(relatedProperty, Operator.NotRegexMatch, relatedPropertyPattern);
 
 /// <summary>
 /// Requires the property to match <see cref="Pattern"/> when the related property compares to the expected value.
@@ -141,7 +141,7 @@ public class RegularExpressionIfAttribute : RequiredIfAttribute
 
     /// <inheritdoc />
     public override bool IsValid(object? value, object? relatedPropertyValue, object container)
-        => !IsConditionMet(relatedPropertyValue) || OperatorMetadata.Get(Operator.RegExMatch).IsValid(value, Pattern);
+        => !IsConditionMet(relatedPropertyValue) || OperatorMetadata.Get(Operator.RegexMatch).IsValid(value, Pattern);
 
     /// <summary>
     /// Arguments: <c>{0}</c> — the validated property, <c>{1}</c> — the related property, <c>{2}</c> — the expected value,

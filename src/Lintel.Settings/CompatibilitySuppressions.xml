@@ -59,7 +59,21 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Lintel.Settings.SettingsProvider`1.LogFirstAccess</Target>
+    <Left>lib/net10.0/Lintel.Settings.dll</Left>
+    <Right>lib/net10.0/Lintel.Settings.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Lintel.Settings.SettingsServiceCollectionExtensions.AddConfiguration(Microsoft.Extensions.DependencyInjection.IServiceCollection)</Target>
+    <Left>lib/net10.0/Lintel.Settings.dll</Left>
+    <Right>lib/net10.0/Lintel.Settings.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0005</DiagnosticId>
+    <Target>M:Lintel.Settings.SettingsProvider`1.RememberStorageState</Target>
     <Left>lib/net10.0/Lintel.Settings.dll</Left>
     <Right>lib/net10.0/Lintel.Settings.dll</Right>
     <IsBaselineSuppression>true</IsBaselineSuppression>

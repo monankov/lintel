@@ -31,8 +31,8 @@ public sealed class OperatorMetadata
             (value, other) => (value is null && other is null) || AreEqual(value, other) || Compare(value, other) is > 0),
         [Operator.LessThanOrEqualTo] = new("less than or equal to",
             (value, other) => (value is null && other is null) || AreEqual(value, other) || Compare(value, other) is < 0),
-        [Operator.RegExMatch] = new("a match to", IsMatch),
-        [Operator.NotRegExMatch] = new("not a match to", (value, pattern) => pattern is not null && !IsMatch(value, pattern)),
+        [Operator.RegexMatch] = new("a match to", IsMatch),
+        [Operator.NotRegexMatch] = new("not a match to", (value, pattern) => pattern is not null && !IsMatch(value, pattern)),
         [Operator.In] = new("in", IsIn),
         [Operator.NotIn] = new("not in", (value, items) => !IsIn(value, items)),
     }.ToFrozenDictionary();

@@ -35,7 +35,7 @@ public sealed class BookingForm
 | `RequiredIf(name, Operator.GreaterThan, value)` | compares to `value` with any operator |
 | `RequiredIfTrue(name)` / `RequiredIfFalse(name)` | is `true` / `false` |
 | `RequiredIfEmpty(name)` / `RequiredIfNotEmpty(name)` | is empty / is not empty |
-| `RequiredIfRegExMatch(name, pattern)` / `RequiredIfNotRegExMatch(name, pattern)` | matches / does not match the pattern |
+| `RequiredIfRegexMatch(name, pattern)` / `RequiredIfNotRegexMatch(name, pattern)` | matches / does not match the pattern |
 
 `RegularExpressionIf(pattern, name, value)` checks the format of the property only when the condition is met.
 

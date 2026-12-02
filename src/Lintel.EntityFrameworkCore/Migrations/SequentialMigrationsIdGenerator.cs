@@ -119,7 +119,7 @@ public sealed partial class SequentialMigrationsIdGenerator(ICurrentDbContext cu
 /// The generator is registered as scoped (EF Core registers its own as a singleton): it needs the current context, and
 /// the services that use it (<c>MigrationsAssembly</c>, <c>Migrator</c>, <c>MigrationsScaffolder</c>) are scoped too.
 /// </remarks>
-public sealed class SequentialMigrationsOptionsExtension : IDbContextOptionsExtension
+internal sealed class SequentialMigrationsOptionsExtension : IDbContextOptionsExtension
 {
     /// <inheritdoc />
     public DbContextOptionsExtensionInfo Info => field ??= new ExtensionInfo(this);

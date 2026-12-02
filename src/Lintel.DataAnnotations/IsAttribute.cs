@@ -49,7 +49,7 @@ public class IsAttribute : ContingentValidationAttribute
     protected override IEnumerable<KeyValuePair<string, object?>> GetClientValidationParameters()
         => base.GetClientValidationParameters().Concat(
         [
-            new("Operator", Operator.ToString()),
+            new("Operator", Operator.ToClientName()),
             new("PassOnNull", PassOnNull),
         ]);
 }

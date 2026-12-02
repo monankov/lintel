@@ -46,7 +46,7 @@ public abstract class SettingsProvider<TSettings> where TSettings : class, new()
             if (!Options.Cache || _cache is null)
             {
                 var settings = LoadSettings();
-                LogFirstAccess();
+                RememberStorageState();
                 if (!Options.Cache)
                 {
                     return settings;
@@ -78,7 +78,7 @@ public abstract class SettingsProvider<TSettings> where TSettings : class, new()
             {
                 CopyProperties(settings, _cache);
             }
-            LogFirstAccess(); // our own write is not an external modification
+            RememberStorageState(); // our own write is not an external modification
         }
     }
 
@@ -91,9 +91,9 @@ public abstract class SettingsProvider<TSettings> where TSettings : class, new()
     protected abstract void UpdateSettings(TSettings settings);
 
     /// <summary>Remembers the state of the storage after loading or saving (for example the file time).</summary>
-    protected abstract void LogFirstAccess();
+    protected abstract void RememberStorageState();
 
-    /// <summary>Whether the storage changed since <see cref="LogFirstAccess"/> or the previous call.</summary>
+    /// <summary>Whether the storage changed since <see cref="RememberStorageState"/> or the previous call.</summary>
     /// <returns><see langword="true"/> if the settings must be reloaded.</returns>
     protected abstract bool IsSettingsModified();
 

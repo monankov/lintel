@@ -72,15 +72,15 @@ public class RequiredIfAttributeTests
     [InlineData(null, "Ab1", false)]
     [InlineData(null, "ab1", true)]
     [InlineData("a", "Ab1", true)]
-    public void RequiredIfRegExMatch(object? value, object? related, bool isValid)
-        => (Validate(new RequiredIfRegExMatchAttribute(Related, @"^[A-Z][a-z]\d$"), value, related) is null).Should().Be(isValid);
+    public void RequiredIfRegexMatch(object? value, object? related, bool isValid)
+        => (Validate(new RequiredIfRegexMatchAttribute(Related, @"^[A-Z][a-z]\d$"), value, related) is null).Should().Be(isValid);
 
     [Theory]
     [InlineData(null, "ab1", false)]
     [InlineData(null, "Ab1", true)]
     [InlineData("a", "ab1", true)]
-    public void RequiredIfNotRegExMatch(object? value, object? related, bool isValid)
-        => (Validate(new RequiredIfNotRegExMatchAttribute(Related, @"^[A-Z][a-z]\d$"), value, related) is null).Should().Be(isValid);
+    public void RequiredIfNotRegexMatch(object? value, object? related, bool isValid)
+        => (Validate(new RequiredIfNotRegexMatchAttribute(Related, @"^[A-Z][a-z]\d$"), value, related) is null).Should().Be(isValid);
 
     [Theory]
     [InlineData("Abc", 2, true)]
@@ -133,4 +133,11 @@ public class RequiredIfAttributeTests
         regex.ClientValidationParameters.Should().ContainKey("pattern").WhoseValue.Should().Be(@"\d+");
         new RequiredIfEmptyAttribute("Country").ClientTypeName.Should().Be("RequiredIfEmpty");
     }
+
+    [Theory]
+    [InlineData(Operator.RegexMatch, "RegExMatch")]
+    [InlineData(Operator.NotRegexMatch, "NotRegExMatch")]
+    [InlineData(Operator.In, "In")]
+    public void Client_operator_keeps_the_spelling_of_existing_scripts(Operator @operator, string expected)
+        => new RequiredIfAttribute("Code", @operator, "x").ClientValidationParameters["operator"].Should().Be(expected);
 }

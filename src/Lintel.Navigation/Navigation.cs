@@ -81,7 +81,7 @@ public class NavigationOptions<TNavigationItem>
 /// culture of the first request).
 /// </remarks>
 /// <typeparam name="TNavigationItem">The item type.</typeparam>
-public class NavigationBuilder<TNavigationItem> : INavigationBuilder<TNavigationItem>
+internal sealed class NavigationBuilder<TNavigationItem> : INavigationBuilder<TNavigationItem>
     where TNavigationItem : NavigationItem<TNavigationItem>, new()
 {
     private static readonly PropertyInfo[] _copiedProperties = [.. typeof(TNavigationItem)
@@ -251,7 +251,7 @@ public class BreadcrumbNavigation<TNavigationItem> : IBreadcrumbNavigation<TNavi
 /// <remarks>
 /// A tree is created once per item type, even when several requests ask for it at the same time.
 /// </remarks>
-public class NavigationCache : INavigationCache
+internal sealed class NavigationCache : INavigationCache
 {
     private readonly ConcurrentDictionary<Type, Lazy<object>> _trees = new();
 

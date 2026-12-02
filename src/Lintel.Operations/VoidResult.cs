@@ -15,7 +15,7 @@ public readonly struct VoidResult : IEquatable<VoidResult>, IComparable<VoidResu
     /// <summary>
     /// A completed task whose result is <see cref="Value"/>.
     /// </summary>
-    public static readonly Task<VoidResult> TaskValue = Task.FromResult(_value);
+    internal static readonly Task<VoidResult> TaskValue = Task.FromResult(_value);
 
     /// <inheritdoc />
     public bool Equals(VoidResult other) => true;

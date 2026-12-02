@@ -43,6 +43,17 @@ API review before 1.0. Most changes only need a search and replace; see
   constructor of `PagedList<T>` is replaced by `PagedList.Empty<T>()`.
 - **Breaking** (`Lintel.AspNetCore`): duplicates are removed: `HttpContext.GetIpAddress()` (use
   `GetClientIpAddress()`) and `HttpContext.ClientKey()` (use `GetClientRateLimitKey()`).
+- **Breaking:** classes that only connect the parts inside a package are internal: `NavigationBuilder<T>`,
+  `NavigationCache`, `MaintenanceModeMiddleware`, `SequentialMigrationsOptionsExtension`, `VoidResult.TaskValue`.
+  Use the interfaces and the `Add...`/`Use...` methods.
+- **Breaking** (`Lintel.AspNetCore`): the static `ClientOptionDefaults.Delimiter` is replaced by
+  `services.AddClientOptions(o => o.KeyDelimiter = "-")`. `AddClientOptions` and `IClientOptionProvider` take
+  `IReadOnlyDictionary<string, object?>` instead of `Dictionary<string, object?>`.
+- **Breaking** (`Lintel.DataAnnotations`): `Operator.RegExMatch`, `Operator.NotRegExMatch`,
+  `RequiredIfRegExMatchAttribute` and `RequiredIfNotRegExMatchAttribute` are spelled `Regex` as in .NET
+  (`RegexMatch`, ...). The client-side value stays `RegExMatch`, so existing validation scripts work.
+- **Breaking** (`Lintel.Settings`): `SettingsProvider.LogFirstAccess()` is renamed to `RememberStorageState()`; it is
+  called after every load and save, and logs nothing.
 - The package READMEs on nuget.org link to the GitHub repository and the list of packages.
 - The `Lintel.Primitives` README explains when `Guid.CreateVersion7()` is enough instead of sequential GUIDs.
 

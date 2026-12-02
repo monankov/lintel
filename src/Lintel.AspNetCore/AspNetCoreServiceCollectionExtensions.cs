@@ -75,13 +75,19 @@ public static class AspNetCoreServiceCollectionExtensions
     /// Adds <see cref="IClientOptionProvider"/> (stored in <c>HttpContext.Items</c>).
     /// </summary>
     /// <param name="services">The service collection.</param>
+    /// <param name="configure">Configures <see cref="ClientOptionOptions"/>.</param>
     /// <returns>The same service collection.</returns>
     /// <exception cref="ArgumentNullException">If <paramref name="services"/> is <see langword="null"/>.</exception>
-    public static IServiceCollection AddClientOptions(this IServiceCollection services)
+    public static IServiceCollection AddClientOptions(this IServiceCollection services, Action<ClientOptionOptions>? configure = null)
     {
         ArgumentNullException.ThrowIfNull(services);
 
         services.AddHttpContextAccessor();
+        var options = services.AddOptions<ClientOptionOptions>();
+        if (configure is not null)
+        {
+            options.Configure(configure);
+        }
         services.TryAddTransient<IClientOptionProvider, ClientOptionProvider>();
         return services;
     }

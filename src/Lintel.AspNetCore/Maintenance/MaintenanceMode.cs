@@ -71,7 +71,7 @@ public class OptionsMaintenanceModeProvider(IOptionsMonitor<MaintenanceModeOptio
 /// <summary>
 /// Answers requests with the maintenance page while the application is in maintenance.
 /// </summary>
-public class MaintenanceModeMiddleware
+internal sealed class MaintenanceModeMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly IOptionsMonitor<MaintenanceModeOptions> _options;

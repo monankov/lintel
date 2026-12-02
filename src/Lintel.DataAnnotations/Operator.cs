@@ -24,14 +24,27 @@ public enum Operator
     LessThanOrEqualTo,
 
     /// <summary>The value matches the regular expression.</summary>
-    RegExMatch,
+    RegexMatch,
 
     /// <summary>The value does not match the regular expression.</summary>
-    NotRegExMatch,
+    NotRegexMatch,
 
     /// <summary>The value equals one of the items (or the single value).</summary>
     In,
 
     /// <summary>The value equals none of the items (nor the single value).</summary>
     NotIn,
+}
+
+internal static class OperatorClientNames
+{
+    // Client scripts written for Structr (and Foolproof) expect these spellings in data-val-*-operator.
+    private static readonly Dictionary<Operator, string> _legacy = new()
+    {
+        [Operator.RegexMatch] = "RegExMatch",
+        [Operator.NotRegexMatch] = "NotRegExMatch",
+    };
+
+    public static string ToClientName(this Operator @operator)
+        => _legacy.TryGetValue(@operator, out var name) ? name : @operator.ToString();
 }

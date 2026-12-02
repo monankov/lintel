@@ -10,6 +10,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0001</DiagnosticId>
+    <Target>T:Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsOptionsExtension</Target>
+    <Left>lib/net10.0/Lintel.EntityFrameworkCore.dll</Left>
+    <Right>lib/net10.0/Lintel.EntityFrameworkCore.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0001</DiagnosticId>
     <Target>T:Lintel.EntityFrameworkCore.Options.ValueObjectConfigurationOptions</Target>
     <Left>lib/net10.0/Lintel.EntityFrameworkCore.dll</Left>
     <Right>lib/net10.0/Lintel.EntityFrameworkCore.dll</Right>

@@ -18,9 +18,3 @@ public interface ISequentialGuidProvider
 /// </summary>
 /// <returns>A GUID whose bytes are partially replaced by the timestamp.</returns>
 public delegate Guid SequentialGuidInitializer();
-
-/// <summary>
-/// Supplies the timestamp of a sequential GUID.
-/// </summary>
-/// <returns>The timestamp; milliseconds since the Unix epoch are written into the GUID.</returns>
-public delegate DateTime SequentialGuidTimestampProvider();

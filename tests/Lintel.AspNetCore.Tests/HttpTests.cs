@@ -61,20 +61,6 @@ public class HttpTests
         => TestContextFactory.HttpContext().Request.IsLocalUrl(url).Should().Be(expected);
 
     [Fact]
-    public void GetIpAddress_returns_remote_address_or_null()
-    {
-        var context = TestContextFactory.HttpContext();
-
-        context.GetIpAddress().Should().BeNull();
-
-        context.Connection.RemoteIpAddress = IPAddress.Parse("10.0.0.7");
-        context.GetIpAddress().Should().Be("10.0.0.7");
-
-        context.Connection.RemoteIpAddress = IPAddress.Parse("::ffff:10.0.0.7");
-        context.GetIpAddress().Should().Be("10.0.0.7", "the same client as over IPv4");
-    }
-
-    [Fact]
     public async Task Authentication_schemes()
     {
         var services = new ServiceCollection();

@@ -15,9 +15,9 @@ public class EntityConfigurationOptions
 }
 
 /// <summary>
-/// Options of <see cref="ModelBuilderExtensions.ApplyValueObjectConfiguration(Microsoft.EntityFrameworkCore.ModelBuilder, Action{ValueObjectConfigurationOptions}?)"/>.
+/// Options of <see cref="ModelBuilderExtensions.ApplyValueObjectsAsOwnedTypes(Microsoft.EntityFrameworkCore.ModelBuilder, Action{OwnedValueObjectConfigurationOptions}?)"/>.
 /// </summary>
-public class ValueObjectConfigurationOptions
+public class OwnedValueObjectConfigurationOptions
 {
     /// <summary>
     /// Configuration applied to every owned value object: the owned entity type, the navigation name and its builder.

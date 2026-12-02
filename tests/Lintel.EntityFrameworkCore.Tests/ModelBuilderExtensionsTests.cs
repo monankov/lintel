@@ -56,7 +56,7 @@ public sealed class ModelBuilderExtensionsTests : IDisposable
     }
 
     [Fact]
-    public void ApplyValueObjectConfiguration_configures_owned_value_objects()
+    public void ApplyValueObjectsAsOwnedTypes_configures_owned_value_objects()
     {
         var shipping = EntityType<Order>().FindNavigation(nameof(Order.Shipping))!.TargetEntityType;
         var table = StoreObjectIdentifier.Table(shipping.GetTableName()!, shipping.GetSchema());

@@ -10,10 +10,10 @@ public sealed class EdgeCaseTests : IDisposable
     private readonly SqliteDatabase _database = new();
 
     [Fact]
-    public async Task Interceptor_with_custom_delegates_audits_sync_and_async_saves()
+    public async Task Interceptor_audits_sync_and_async_saves()
     {
-        var timestamp = new DateTime(2025, 12, 31, 23, 59, 0);
-        var interceptor = new AuditSaveChangesInterceptor(() => timestamp, () => "robot");
+        var timestamp = new DateTime(2025, 12, 31, 23, 59, 0, DateTimeKind.Utc);
+        var interceptor = new AuditSaveChangesInterceptor(new ManualTimeProvider(timestamp), () => "robot");
 
         await using (var context = _database.CreateContext(interceptor))
         {
@@ -50,13 +50,6 @@ public sealed class EdgeCaseTests : IDisposable
         interceptor.SavingChanges(new DbContextEventData(null!, (_, _) => "", null), result).Should().Be(result);
     }
 
-    [Fact]
-    public void TimeProvider_is_required()
-    {
-        var act = () => new AuditSaveChangesInterceptor((TimeProvider)null!);
-
-        act.Should().Throw<ArgumentNullException>();
-    }
 
     private interface IHandler<T>;
 

@@ -14,25 +14,6 @@ namespace Lintel.Querying;
 public static class QueryableSortingExtensions
 {
     /// <summary>
-    /// Skips <paramref name="skip"/> items and takes <paramref name="take"/> items.
-    /// </summary>
-    /// <typeparam name="T">The type of elements.</typeparam>
-    /// <param name="query">The query.</param>
-    /// <param name="skip">The number of items to skip; 0 or more.</param>
-    /// <param name="take">The number of items to take; 1 or more.</param>
-    /// <returns>The paged query.</returns>
-    /// <exception cref="ArgumentNullException">If <paramref name="query"/> is <see langword="null"/>.</exception>
-    /// <exception cref="ArgumentOutOfRangeException">If <paramref name="skip"/> is negative or <paramref name="take"/> is less than 1.</exception>
-    public static IQueryable<T> PageBy<T>(this IQueryable<T> query, int skip, int take)
-    {
-        ArgumentNullException.ThrowIfNull(query);
-        ArgumentOutOfRangeException.ThrowIfNegative(skip);
-        ArgumentOutOfRangeException.ThrowIfLessThan(take, 1);
-
-        return query.Skip(skip).Take(take);
-    }
-
-    /// <summary>
     /// Sorts a query by several properties, in the order of <paramref name="sort"/>.
     /// </summary>
     /// <remarks>

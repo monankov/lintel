@@ -130,31 +130,4 @@ public class SortingTests
 
         queryable.Should().Throw<InvalidOperationException>().WithMessage("*requires a sorted query*");
     }
-
-    [Fact]
-    public void PageBy_skips_and_takes()
-    {
-        var query = Enumerable.Range(0, 10).AsQueryable();
-
-        query.PageBy(2, 5).Should().Equal(2, 3, 4, 5, 6);
-        query.PageBy(0, 1).Should().Equal(0);
-    }
-
-    [Theory]
-    [InlineData(1, 0)]
-    [InlineData(-1, 1)]
-    public void PageBy_throws_for_negative_skip_or_take_below_one(int skip, int take)
-    {
-        var act = () => Enumerable.Range(0, 10).AsQueryable().PageBy(skip, take);
-
-        act.Should().Throw<ArgumentOutOfRangeException>();
-    }
-
-    [Fact]
-    public void PageBy_throws_when_query_is_null()
-    {
-        var act = () => ((IQueryable<int>)null!).PageBy(2, 5);
-
-        act.Should().Throw<ArgumentNullException>();
-    }
 }

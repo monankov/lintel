@@ -31,10 +31,6 @@ public class ClientKeyAndDisconnectTests
         => Request(address).GetClientRateLimitKey(prefix).Should().Be(expected);
 
     [Fact]
-    public void Failed_attempt_key_uses_the_ipv6_network()
-        => Request("2001:db8:1:2::77").ClientKey().Should().Be("ip:2001:db8:1:2::");
-
-    [Fact]
     public void Rate_limit_key_checks_arguments()
     {
         var withoutContext = () => ((HttpContext)null!).GetClientRateLimitKey();

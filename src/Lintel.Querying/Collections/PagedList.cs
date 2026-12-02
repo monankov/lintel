@@ -52,9 +52,9 @@ public class PagedList<T> : IPagedList<T>
     public int Count => _items.Count;
 
     /// <summary>
-    /// Initializes an empty first page.
+    /// Initializes an empty first page. Outside this package use <see cref="PagedList.Empty{T}"/>.
     /// </summary>
-    public PagedList() : this([], 0, 1, 0)
+    internal PagedList() : this([], 0, 1, 0)
     {
     }
 

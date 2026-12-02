@@ -15,15 +15,32 @@ public class SequentialGuidProvider : ISequentialGuidProvider
     private static readonly long _unixEpochTicks = DateTime.UnixEpoch.Ticks;
 
     private readonly SequentialGuidInitializer _initializer;
-    private readonly SequentialGuidTimestampProvider _timestampProvider;
+    private readonly Func<DateTime> _timestampProvider;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SequentialGuidProvider"/> class.
+    /// Initializes a provider based on <see cref="Guid.NewGuid"/> and <see cref="TimeProvider.System"/>.
     /// </summary>
+    public SequentialGuidProvider() : this(Guid.NewGuid, TimeProvider.System)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a provider with a custom random part and clock.
+    /// </summary>
+    /// <remarks>
+    /// The timestamps of one provider strictly increase (by at least 4 ms), even if the clock does not move or goes back,
+    /// so the GUIDs keep their order.
+    /// </remarks>
     /// <param name="guidInitializer">Supplies the random part, usually <see cref="Guid.NewGuid"/>.</param>
-    /// <param name="timestampProvider">Supplies the timestamp, usually <see cref="UniqueSequentialGuidTimestampProvider.GetTimestamp"/>.</param>
+    /// <param name="timeProvider">The clock, usually <see cref="TimeProvider.System"/>.</param>
     /// <exception cref="ArgumentNullException">If any argument is <see langword="null"/>.</exception>
-    public SequentialGuidProvider(SequentialGuidInitializer guidInitializer, SequentialGuidTimestampProvider timestampProvider)
+    public SequentialGuidProvider(SequentialGuidInitializer guidInitializer, TimeProvider timeProvider)
+        : this(guidInitializer, new UniqueSequentialGuidTimestampProvider(timeProvider ?? throw new ArgumentNullException(nameof(timeProvider))).GetTimestamp)
+    {
+    }
+
+    // Exact timestamps, without the uniqueness step (tests).
+    internal SequentialGuidProvider(SequentialGuidInitializer guidInitializer, Func<DateTime> timestampProvider)
     {
         ArgumentNullException.ThrowIfNull(guidInitializer);
         ArgumentNullException.ThrowIfNull(timestampProvider);

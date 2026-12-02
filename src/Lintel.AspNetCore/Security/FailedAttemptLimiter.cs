@@ -23,7 +23,7 @@ public class FailedAttemptOptions
 
 /// <summary>
 /// Counts failed attempts (for example wrong passwords) per key in a sliding window and blocks the key while the limit is
-/// reached. Keys are up to the application: the client address (<see cref="FailedAttemptLimiterExtensions.ClientKey"/>),
+/// reached. Keys are up to the application: the client address (<see cref="IpAddressExtensions.GetClientRateLimitKey"/>),
 /// an account, or both, so that guessing from many addresses is limited too.
 /// </summary>
 /// <remarks>
@@ -168,20 +168,6 @@ public static class FailedAttemptLimiterExtensions
         services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<FailedAttemptLimiter>();
         return services;
-    }
-
-    /// <summary>
-    /// The key of the client address of the request (<c>ip:192.168.0.10</c>; an IPv6 address by its <c>/64</c> network;
-    /// <c>ip:unknown</c> without an address), see <see cref="IpAddressExtensions.GetClientRateLimitKey"/>.
-    /// </summary>
-    /// <param name="context">The request.</param>
-    /// <returns>The key.</returns>
-    /// <exception cref="ArgumentNullException">If <paramref name="context"/> is <see langword="null"/>.</exception>
-    public static string ClientKey(this HttpContext context)
-    {
-        ArgumentNullException.ThrowIfNull(context);
-
-        return "ip:" + context.GetClientRateLimitKey();
     }
 
     /// <summary>

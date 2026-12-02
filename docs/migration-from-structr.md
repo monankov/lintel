@@ -63,7 +63,9 @@ handler then ran two times).
 
 | Structr | Lintel |
 |---|---|
-| `SortOrder` from `Structr.Abstractions`; `OrderBy`/`ThenBy`/`PageBy` from `Structr.Abstractions.Extensions` | `using Lintel.Querying;` |
+| `SortOrder` from `Structr.Abstractions`; `OrderBy`/`ThenBy` from `Structr.Abstractions.Extensions` | `using Lintel.Querying;` |
+| `query.PageBy(skip, take)` | **Breaking:** removed; use `query.Skip(skip).Take(take)` |
+| `new PagedList<T>()` | **Breaking:** `PagedList.Empty<T>()` |
 | `IPagedList<T>`, `PagedList<T>` from `Structr.Collections` | the same names in `Lintel.Querying` |
 | `SerializablePagedList<T>` | `PagedResult<T>` (a record): `page.ToPagedResult()`, `result.ToPagedList()` |
 | `ToPagedList(IQueryable, ...)` from `Structr.EntityFrameworkCore` | `ToPagedList` in `Lintel.Querying`; `ToPagedListAsync` in `Lintel.EntityFrameworkCore` |
@@ -73,7 +75,6 @@ handler then ran two times).
 
 Behavior:
 - `IEnumerable.ToPagedList(pageNumber, pageSize)` now really takes one page. In Structr the whole collection was the page.
-- `PageBy(skip, take)` accepts `skip = 0` and `take = 1` (in Structr the first page did not work).
 - Property names for sorting are not case-sensitive for `IEnumerable` too.
 - An empty property name throws `ArgumentException`; an unknown one throws `InvalidOperationException`.
 
@@ -95,6 +96,7 @@ Behavior:
 |---|---|
 | `Structr.Abstractions` (`TreeNode`, `HierarchyId`), `Structr.Abstractions.Extensions` (`GetDisplayName`, `GetDescription`, `Cast`) | `Lintel.Primitives` |
 | `Structr.Abstractions.Providers.SequentialGuid` | `Lintel.Primitives`; `AddSequentialGuidProvider()` is the same |
+| a custom timestamp delegate for sequential GUIDs | **Breaking:** pass a `TimeProvider`: `AddSequentialGuidProvider(Guid.NewGuid, timeProvider)` |
 | `Structr.IO.SequentialFileName` | `Lintel.Primitives.SequentialFileName` |
 | `SequentialFileName.NewFileNameWithMimeType(mime)` | not moved; use `NewFileNameWithExtension(extension)` |
 
@@ -113,8 +115,13 @@ Behavior:
 
 ### Lintel.EntityFrameworkCore
 
-- `ApplyEntityConfiguration`, `ApplyValueObjectConfiguration`, `ApplyAuditableConfiguration`, `GetEntityTypes`,
-  `DbContext.Audit(...)`, `DbContextOptions.GetService<T>()` and `ToPagedListAsync` keep their signatures.
+- `ApplyEntityConfiguration`, `ApplyAuditableConfiguration`, `GetEntityTypes`, `DbContextOptions.GetService<T>()` and
+  `ToPagedListAsync` keep their signatures (`GetEntityTypes` returns `IReadOnlyList`).
+- **Breaking:** `ApplyValueObjectConfiguration` is now `ApplyValueObjectsAsOwnedTypes` (its options class is
+  `OwnedValueObjectConfigurationOptions`), next to `ApplyValueObjectsAsComplexTypes`.
+- **Breaking:** the audit clock is a `TimeProvider`: `context.Audit(() => DateTime.UtcNow, () => user)` becomes
+  `context.Audit(TimeProvider.System, () => user)`, and the same for `AuditSaveChangesInterceptor`. A `TimeProvider`
+  writes UTC; without it, `DateTime.Now` is written as before.
   The options classes are in `Lintel.EntityFrameworkCore.Options`.
 - Instead of calling `this.Audit(...)` in an overridden `SaveChanges`, you can add
   `options.AddInterceptors(new AuditSaveChangesInterceptor(TimeProvider.System, () => userName))`.
@@ -148,6 +155,7 @@ Behavior:
 
 - The namespaces `Structr.AspNetCore.Http`, `.Referrer`, `.Rewrite`, `.Routing`, `.TagHelpers`, `.Mvc` become
   `Lintel.AspNetCore.*` with the same names.
+- **Breaking:** `HttpContext.GetIpAddress()` is removed; use `GetClientIpAddress()?.ToString()` from `Lintel.AspNetCore.Security` (the same value).
 - `ClientAlertResult` and `ClientOptionControllerExtensions` were in `Microsoft.AspNetCore.Mvc`; now they are in
   `Lintel.AspNetCore.Client.Alerts` and `Lintel.AspNetCore.Client.Options`.
 - `AddAspNetCore()` no longer registers `IActionContextAccessor` and `IUrlHelper` (`IActionContextAccessor` is

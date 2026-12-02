@@ -97,7 +97,7 @@ public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbC
 
         modelBuilder.ApplyValueObjectsAsComplexTypes();
 
-        modelBuilder.ApplyValueObjectConfiguration(options => options.Configure = (entityType, _, _) =>
+        modelBuilder.ApplyValueObjectsAsOwnedTypes(options => options.Configure = (entityType, _, _) =>
         {
             foreach (var property in entityType.GetProperties().Where(p => !p.IsShadowProperty()))
             {

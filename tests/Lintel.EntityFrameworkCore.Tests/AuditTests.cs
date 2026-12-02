@@ -22,8 +22,9 @@ public sealed class AuditTests : IDisposable
         var customer = new Customer("Foo 1");
         context.Customers.Add(customer);
 
-        var dateCreated = new DateTime(2026, 1, 1, 10, 0, 0);
-        context.Audit(() => dateCreated, () => "creator");
+        var dateCreated = new DateTime(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc);
+        var clock = new ManualTimeProvider(dateCreated);
+        context.Audit(clock, () => "creator");
 
         customer.DateCreated.Should().Be(dateCreated);
         customer.CreatedBy.Should().Be("creator");
@@ -33,7 +34,8 @@ public sealed class AuditTests : IDisposable
 
         customer.Rename("Foo 2");
         var dateModified = dateCreated.AddHours(1);
-        context.Audit(() => dateModified, () => "editor");
+        clock.Now = dateModified;
+        context.Audit(clock, () => "editor");
 
         customer.DateModified.Should().Be(dateModified);
         customer.ModifiedBy.Should().Be("editor");
@@ -41,7 +43,8 @@ public sealed class AuditTests : IDisposable
 
         context.Customers.Remove(customer);
         var dateDeleted = dateCreated.AddHours(2);
-        context.Audit(() => dateDeleted, () => "remover");
+        clock.Now = dateDeleted;
+        context.Audit(clock, () => "remover");
 
         customer.DateDeleted.Should().Be(dateDeleted);
         customer.DeletedBy.Should().Be("remover");

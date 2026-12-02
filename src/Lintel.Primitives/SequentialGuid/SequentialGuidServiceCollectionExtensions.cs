@@ -9,42 +9,41 @@ namespace Microsoft.Extensions.DependencyInjection;
 public static class SequentialGuidServiceCollectionExtensions
 {
     /// <summary>
-    /// Adds a singleton <see cref="ISequentialGuidProvider"/> based on <see cref="Guid.NewGuid"/>
-    /// and <see cref="UniqueSequentialGuidTimestampProvider"/>.
+    /// Adds a singleton <see cref="ISequentialGuidProvider"/> based on <see cref="Guid.NewGuid"/> and
+    /// <see cref="TimeProvider.System"/>.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <returns>The same service collection.</returns>
     public static IServiceCollection AddSequentialGuidProvider(this IServiceCollection services)
-        => AddSequentialGuidProvider(services, Guid.NewGuid);
+        => AddSequentialGuidProvider(services, Guid.NewGuid, TimeProvider.System);
 
     /// <summary>
-    /// Adds a singleton <see cref="ISequentialGuidProvider"/> with a custom random part
-    /// and <see cref="UniqueSequentialGuidTimestampProvider"/>.
+    /// Adds a singleton <see cref="ISequentialGuidProvider"/> with a custom random part and the system clock.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="initializer">Supplies the random part.</param>
     /// <returns>The same service collection.</returns>
     public static IServiceCollection AddSequentialGuidProvider(this IServiceCollection services,
         SequentialGuidInitializer initializer)
-        => AddSequentialGuidProvider(services, initializer, new UniqueSequentialGuidTimestampProvider().GetTimestamp);
+        => AddSequentialGuidProvider(services, initializer, TimeProvider.System);
 
     /// <summary>
-    /// Adds a singleton <see cref="ISequentialGuidProvider"/> with a custom random part and timestamp.
+    /// Adds a singleton <see cref="ISequentialGuidProvider"/> with a custom random part and clock.
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="initializer">Supplies the random part.</param>
-    /// <param name="timestampProvider">Supplies the timestamp.</param>
+    /// <param name="timeProvider">The clock.</param>
     /// <returns>The same service collection.</returns>
     /// <exception cref="ArgumentNullException">If any argument is <see langword="null"/>.</exception>
     public static IServiceCollection AddSequentialGuidProvider(this IServiceCollection services,
         SequentialGuidInitializer initializer,
-        SequentialGuidTimestampProvider timestampProvider)
+        TimeProvider timeProvider)
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(initializer);
-        ArgumentNullException.ThrowIfNull(timestampProvider);
+        ArgumentNullException.ThrowIfNull(timeProvider);
 
-        services.TryAddSingleton<ISequentialGuidProvider>(new SequentialGuidProvider(initializer, timestampProvider));
+        services.TryAddSingleton<ISequentialGuidProvider>(new SequentialGuidProvider(initializer, timeProvider));
         return services;
     }
 }

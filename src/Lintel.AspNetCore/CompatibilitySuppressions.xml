@@ -3,6 +3,20 @@
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Lintel.AspNetCore.Http.HttpContextExtensions.GetIpAddress(Microsoft.AspNetCore.Http.HttpContext)</Target>
+    <Left>lib/net10.0/Lintel.AspNetCore.dll</Left>
+    <Right>lib/net10.0/Lintel.AspNetCore.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Lintel.AspNetCore.Security.FailedAttemptLimiterExtensions.ClientKey(Microsoft.AspNetCore.Http.HttpContext)</Target>
+    <Left>lib/net10.0/Lintel.AspNetCore.dll</Left>
+    <Right>lib/net10.0/Lintel.AspNetCore.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Lintel.AspNetCore.TagHelpers.PageInfoOptions.get_PagedEnumerable</Target>
     <Left>lib/net10.0/Lintel.AspNetCore.dll</Left>
     <Right>lib/net10.0/Lintel.AspNetCore.dll</Right>

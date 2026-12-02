@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 namespace Lintel.EntityFrameworkCore;
 
 /// <summary>
-/// Calls <see cref="DbContextExtensions.Audit(DbContext, AuditTimestampProvider?, AuditSignProvider?)"/>
+/// Calls <see cref="DbContextExtensions.Audit(DbContext, TimeProvider?, AuditSignProvider?)"/>
 /// before every <c>SaveChanges</c> / <c>SaveChangesAsync</c>.
 /// </summary>
 /// <example>
@@ -18,38 +18,27 @@ namespace Lintel.EntityFrameworkCore;
 /// </example>
 public sealed class AuditSaveChangesInterceptor : SaveChangesInterceptor
 {
-    private readonly AuditTimestampProvider? _timestampProvider;
+    private readonly TimeProvider? _timeProvider;
     private readonly AuditSignProvider? _signProvider;
 
     /// <summary>
-    /// Initializes an interceptor with custom providers.
+    /// Initializes the interceptor.
     /// </summary>
-    /// <param name="timestampProvider">Supplies the timestamp; <see cref="DateTime.Now"/> (local time) by default, as in Structr.</param>
+    /// <param name="timeProvider">
+    /// The clock: timestamps are written in UTC. Without it, <see cref="DateTime.Now"/> (local time) is written, as in
+    /// Structr; on PostgreSQL pass <see cref="TimeProvider.System"/>.
+    /// </param>
     /// <param name="signProvider">Supplies the user name; <see langword="null"/> by default.</param>
-    public AuditSaveChangesInterceptor(AuditTimestampProvider? timestampProvider = null, AuditSignProvider? signProvider = null)
+    public AuditSaveChangesInterceptor(TimeProvider? timeProvider = null, AuditSignProvider? signProvider = null)
     {
-        _timestampProvider = timestampProvider;
-        _signProvider = signProvider;
-    }
-
-    /// <summary>
-    /// Initializes an interceptor that writes UTC timestamps from <paramref name="timeProvider"/>.
-    /// </summary>
-    /// <param name="timeProvider">The clock.</param>
-    /// <param name="signProvider">Supplies the user name; <see langword="null"/> by default.</param>
-    /// <exception cref="ArgumentNullException">If <paramref name="timeProvider"/> is <see langword="null"/>.</exception>
-    public AuditSaveChangesInterceptor(TimeProvider timeProvider, AuditSignProvider? signProvider = null)
-    {
-        ArgumentNullException.ThrowIfNull(timeProvider);
-
-        _timestampProvider = () => timeProvider.GetUtcNow().UtcDateTime;
+        _timeProvider = timeProvider;
         _signProvider = signProvider;
     }
 
     /// <inheritdoc />
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
     {
-        eventData.Context?.Audit(_timestampProvider, _signProvider);
+        eventData.Context?.Audit(_timeProvider, _signProvider);
         return result;
     }
 
@@ -58,7 +47,7 @@ public sealed class AuditSaveChangesInterceptor : SaveChangesInterceptor
         InterceptionResult<int> result,
         CancellationToken cancellationToken = default)
     {
-        eventData.Context?.Audit(_timestampProvider, _signProvider);
+        eventData.Context?.Audit(_timeProvider, _signProvider);
         return ValueTask.FromResult(result);
     }
 }

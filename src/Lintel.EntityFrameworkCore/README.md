@@ -29,7 +29,7 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 `ApplyValueObjectsAsComplexTypes` stores a value object such as `Address` in the table of its entity
 (`Address_City`, `Address_Street`); nested value objects work too. Properties that you already mapped yourself
 (for example with `OwnsOne`) are not changed, and collections of value objects are not mapped.
-If you map value objects as owned types, `ApplyValueObjectConfiguration(o => o.Configure = ...)` applies your
+If you map value objects as owned types, `ApplyValueObjectsAsOwnedTypes(o => o.Configure = ...)` applies your
 settings to all of them.
 
 ## Auditing

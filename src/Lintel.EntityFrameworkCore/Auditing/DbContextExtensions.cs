@@ -23,12 +23,12 @@ public static class DbContextExtensions
     /// Call it before <c>SaveChanges</c>, or register <see cref="AuditSaveChangesInterceptor"/> to do it automatically.
     /// </remarks>
     /// <param name="context">The context.</param>
-    /// <param name="timestampProvider">Supplies the timestamp; <see cref="DateTime.Now"/> by default.</param>
+    /// <param name="timeProvider">The clock: timestamps are written in UTC. Without it, <see cref="DateTime.Now"/> (local time) is written.</param>
     /// <param name="signProvider">Supplies the user name; <see langword="null"/> by default.</param>
     /// <returns>The same context.</returns>
     /// <exception cref="ArgumentNullException">If <paramref name="context"/> is <see langword="null"/>.</exception>
     public static DbContext Audit(this DbContext context,
-        AuditTimestampProvider? timestampProvider = null,
+        TimeProvider? timeProvider = null,
         AuditSignProvider? signProvider = null)
     {
         ArgumentNullException.ThrowIfNull(context);
@@ -44,7 +44,7 @@ public static class DbContextExtensions
             return context;
         }
 
-        var timestamp = timestampProvider?.Invoke() ?? DateTime.Now;
+        var timestamp = timeProvider?.GetUtcNow().UtcDateTime ?? DateTime.Now;
         var sign = signProvider?.Invoke();
 
         foreach (var entry in entries)

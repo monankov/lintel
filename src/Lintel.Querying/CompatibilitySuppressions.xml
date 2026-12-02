@@ -80,6 +80,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Lintel.Querying.QueryableSortingExtensions.PageBy``1(System.Linq.IQueryable{``0},System.Int32,System.Int32)</Target>
+    <Left>lib/net10.0/Lintel.Querying.dll</Left>
+    <Right>lib/net10.0/Lintel.Querying.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Lintel.Querying.QueryableSortingExtensions.ThenBy``1(System.Linq.IQueryable{``0},System.String,Lintel.Querying.SortOrder)</Target>
     <Left>lib/net10.0/Lintel.Querying.dll</Left>
     <Right>lib/net10.0/Lintel.Querying.dll</Right>

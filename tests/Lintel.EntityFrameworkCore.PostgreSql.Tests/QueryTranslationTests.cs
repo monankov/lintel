@@ -105,7 +105,7 @@ public sealed class QueryTranslationTests(PostgresFixture postgres)
     {
         // PostgreSQL compares uuid values byte by byte, the same order as their string form.
         await using var context = await postgres.CreateDatabaseAsync();
-        var guids = new SequentialGuidProvider(Guid.NewGuid, new UniqueSequentialGuidTimestampProvider().GetTimestamp);
+        var guids = new SequentialGuidProvider();
 
         var tags = Enumerable.Range(1, 50).Select(i => new Tag(guids.GetSequentialGuid(SequentialGuidType.String), i)).ToList();
         context.Tags.AddRange(tags.OrderBy(_ => Random.Shared.Next()));

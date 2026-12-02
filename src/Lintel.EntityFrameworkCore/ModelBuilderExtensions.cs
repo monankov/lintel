@@ -48,7 +48,7 @@ public static class ModelBuilderExtensions
     }
 
     /// <summary>
-    /// Applies <see cref="ValueObjectConfigurationOptions.Configure"/> to every value object mapped as an owned type
+    /// Applies <see cref="OwnedValueObjectConfigurationOptions.Configure"/> to every value object mapped as an owned type
     /// (<c>OwnsOne</c>).
     /// </summary>
     /// <remarks>For new models prefer <see cref="ApplyValueObjectsAsComplexTypes"/>.</remarks>
@@ -56,11 +56,11 @@ public static class ModelBuilderExtensions
     /// <param name="configureOptions">The configuration.</param>
     /// <returns>The same model builder.</returns>
     /// <exception cref="ArgumentNullException">If <paramref name="builder"/> is <see langword="null"/>.</exception>
-    public static ModelBuilder ApplyValueObjectConfiguration(this ModelBuilder builder, Action<ValueObjectConfigurationOptions>? configureOptions = null)
+    public static ModelBuilder ApplyValueObjectsAsOwnedTypes(this ModelBuilder builder, Action<OwnedValueObjectConfigurationOptions>? configureOptions = null)
     {
         ArgumentNullException.ThrowIfNull(builder);
 
-        var options = new ValueObjectConfigurationOptions();
+        var options = new OwnedValueObjectConfigurationOptions();
         configureOptions?.Invoke(options);
 
         if (options.Configure is null)
@@ -227,7 +227,7 @@ public static class ModelBuilderExtensions
     /// <param name="filter">An additional filter.</param>
     /// <returns>The matching entity types.</returns>
     /// <exception cref="ArgumentNullException">If <paramref name="builder"/> or <paramref name="type"/> is <see langword="null"/>.</exception>
-    public static List<IMutableEntityType> GetEntityTypes(this ModelBuilder builder, Type type, Func<IMutableEntityType, bool>? filter = null)
+    public static IReadOnlyList<IMutableEntityType> GetEntityTypes(this ModelBuilder builder, Type type, Func<IMutableEntityType, bool>? filter = null)
     {
         ArgumentNullException.ThrowIfNull(builder);
         ArgumentNullException.ThrowIfNull(type);

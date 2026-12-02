@@ -7,7 +7,7 @@ namespace Lintel.Primitives;
 /// <remarks>
 /// With more than 250 GUIDs per second the timestamps run ahead of the clock; the order is still preserved.
 /// </remarks>
-public class UniqueSequentialGuidTimestampProvider
+internal sealed class UniqueSequentialGuidTimestampProvider
 {
     /// <summary>
     /// The minimal distance between two timestamps, in milliseconds. Larger than the 3.33 ms precision

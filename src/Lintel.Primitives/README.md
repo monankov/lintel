@@ -33,8 +33,20 @@ Choose the type for your database:
 | PostgreSQL (`uuid`), MySQL as `char(36)`, SQLite as text | `String` (default) |
 | Oracle `raw(16)`, MySQL as `binary(16)` | `Binary` |
 
-For PostgreSQL and other databases that sort GUIDs from the start, the built-in `Guid.CreateVersion7()` is also a good
-choice for new keys.
+### Sequential GUIDs or `Guid.CreateVersion7()`?
+
+.NET 9 and later have `Guid.CreateVersion7()`: a standard (RFC 9562) GUID that starts with the time. It sorts like the
+`String` type here, so:
+
+- **New project on PostgreSQL, MySQL, SQLite or Oracle:** `Guid.CreateVersion7()` is enough, you do not need this
+  provider.
+- **SQL Server:** use `SequentialGuidType.Ending`. SQL Server sorts `uniqueidentifier` by its last bytes, and
+  version 7 GUIDs are random there, so they do not keep the order.
+- **A table that already has keys from Structr or from this provider:** keep the provider. Its GUIDs are the same as
+  in Structr, byte by byte, so new keys sort after the old ones.
+
+Tests can pass their own clock: `new SequentialGuidProvider(Guid.NewGuid, timeProvider)` or
+`AddSequentialGuidProvider(Guid.NewGuid, timeProvider)`.
 
 ## Trees and hierarchy paths
 

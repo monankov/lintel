@@ -94,12 +94,9 @@ public class FailedAttemptLimiterTests
     }
 
     [Fact]
-    public void Client_key_and_too_many_requests_response()
+    public void Too_many_requests_response()
     {
         var context = new DefaultHttpContext();
-        context.ClientKey().Should().Be("ip:unknown");
-        context.Connection.RemoteIpAddress = IPAddress.Parse("::ffff:10.0.0.1");
-        context.ClientKey().Should().Be("ip:10.0.0.1");
 
         context.Response.SetTooManyRequests(TimeSpan.FromSeconds(90.2));
         context.Response.StatusCode.Should().Be(429);
@@ -124,7 +121,6 @@ public class FailedAttemptLimiterTests
             () => _ = new FailedAttemptLimiter(cache, TimeProvider.System, null!),
             () => ((IServiceCollection)null!).AddFailedAttemptLimiter(),
             () => new ServiceCollection().AddFailedAttemptLimiter((IConfiguration)null!),
-            () => ((HttpContext)null!).ClientKey(),
             () => ((HttpResponse)null!).SetTooManyRequests(TimeSpan.Zero),
         };
         foreach (var action in actions)

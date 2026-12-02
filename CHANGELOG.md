@@ -30,7 +30,21 @@ API review before 1.0. Most changes only need a search and replace; see
 - **Breaking** (`Lintel.Domain`): `ValueObject<T>` is abstract, and the `CachedHashCode` field of `Entity` is private.
 - **Breaking** (`Lintel.Primitives`): `HierarchyId` does not change. `Move(oldRoot, newRoot)` is replaced by
   `GetReparentedValue(oldRoot, newRoot)`, which returns a new path.
+- **Breaking** (`Lintel.EntityFrameworkCore`): the audit clock is a `TimeProvider`. `Audit(...)` and
+  `AuditSaveChangesInterceptor` take `TimeProvider?` instead of the `AuditTimestampProvider` delegate, which is removed.
+  Without a `TimeProvider`, `DateTime.Now` is written as before.
+- **Breaking** (`Lintel.EntityFrameworkCore`): `ApplyValueObjectConfiguration` is renamed to
+  `ApplyValueObjectsAsOwnedTypes` and its options to `OwnedValueObjectConfigurationOptions`, next to
+  `ApplyValueObjectsAsComplexTypes`. `GetEntityTypes` returns `IReadOnlyList`.
+- **Breaking** (`Lintel.Primitives`): sequential GUIDs take a `TimeProvider` instead of the
+  `SequentialGuidTimestampProvider` delegate, which is removed. `UniqueSequentialGuidTimestampProvider` is internal;
+  every `SequentialGuidProvider` keeps its timestamps increasing. New: `new SequentialGuidProvider()`.
+- **Breaking** (`Lintel.Querying`): `PageBy(skip, take)` is removed (use `Skip(skip).Take(take)`), and the public
+  constructor of `PagedList<T>` is replaced by `PagedList.Empty<T>()`.
+- **Breaking** (`Lintel.AspNetCore`): duplicates are removed: `HttpContext.GetIpAddress()` (use
+  `GetClientIpAddress()`) and `HttpContext.ClientKey()` (use `GetClientRateLimitKey()`).
 - The package READMEs on nuget.org link to the GitHub repository and the list of packages.
+- The `Lintel.Primitives` README explains when `Guid.CreateVersion7()` is enough instead of sequential GUIDs.
 
 ## [0.3.0] - 2026-12-02
 

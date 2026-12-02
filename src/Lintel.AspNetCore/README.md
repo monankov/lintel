@@ -119,7 +119,7 @@ app.UseStaticFiles();
 app.UseMaintenanceMode();            // 503 with a page while "MaintenanceMode:Enabled" is true
 ```
 
-- `FailedAttemptLimiter` counts wrong passwords per key, for example `HttpContext.ClientKey()`, and blocks the key
+- `FailedAttemptLimiter` counts wrong passwords per key, for example `HttpContext.GetClientRateLimitKey()`, and blocks the key
   for a time. Do not check the password while the key is blocked.
 - `HttpContext.GetClientRateLimitKey()` is a partition key for the built-in rate limiter. It takes the client address
   after the proxy; IPv6 addresses are grouped by `/64` network.

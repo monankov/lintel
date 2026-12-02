@@ -12,7 +12,7 @@ public class SequentialGuidProviderTests
     public void Ctor_throws_when_arguments_are_null()
     {
         var withoutInitializer = () => new SequentialGuidProvider(null!, () => DateTime.UtcNow);
-        var withoutTimestamp = () => new SequentialGuidProvider(Guid.NewGuid, null!);
+        var withoutTimestamp = () => new SequentialGuidProvider(Guid.NewGuid, (TimeProvider)null!);
 
         withoutInitializer.Should().Throw<ArgumentNullException>();
         withoutTimestamp.Should().Throw<ArgumentNullException>();

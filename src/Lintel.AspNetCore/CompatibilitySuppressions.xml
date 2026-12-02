@@ -59,6 +59,13 @@
   </Suppression>
   <Suppression>
     <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Lintel.AspNetCore.TagHelpers.FormControlTagHelper.get_Enabled</Target>
+    <Left>lib/net10.0/Lintel.AspNetCore.dll</Left>
+    <Right>lib/net10.0/Lintel.AspNetCore.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
     <Target>M:Lintel.AspNetCore.TagHelpers.PageInfoOptions.get_PagedEnumerable</Target>
     <Left>lib/net10.0/Lintel.AspNetCore.dll</Left>
     <Right>lib/net10.0/Lintel.AspNetCore.dll</Right>

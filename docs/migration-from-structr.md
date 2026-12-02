@@ -228,6 +228,9 @@ Behavior:
 
 ## 4. What is not moved
 
+`Structr.Validation`, `Structr.Security` and `Structr.IO` do not depend on other Structr packages, so a project can keep
+them next to Lintel while it moves step by step.
+
 | Structr | Use instead |
 |---|---|
 | `Ensure` / `Check` | `ArgumentNullException.ThrowIfNull`, `ArgumentException.ThrowIfNullOrWhiteSpace`, `ArgumentOutOfRangeException.ThrowIf...` |
@@ -238,6 +241,7 @@ Behavior:
 | `Contains` / `Replace` with `StringComparison` | the methods of `string` |
 | `Shuffle` / `PickRandom` | `Random.Shared.Shuffle` / `Random.Shared.GetItems` |
 | `ForEach`, `DateTimeExtensions` | `foreach`; `date?.ToString(format) ?? "-"` |
+| `AddRangeNewOnly` and other dictionary extensions | `dictionary.TryAdd(key, value)` in a `foreach` |
 | `AsyncHelper.RunSync` | async code up to the top |
 | `HashHelper`, `ObjectDumper` | `JsonSerializer` with `WriteIndented` |
 | `Money<T>` | a `readonly record struct` in your domain |

@@ -3,13 +3,19 @@
 All notable changes to the Lintel packages are listed here. All packages share one version.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/). Before 1.0, a minor version (0.x.0) may contain breaking changes;
-they are marked **Breaking**.
+[Semantic Versioning](https://semver.org/): since 1.0, breaking changes come only in a major version (2.0, 3.0, ...).
+Breaking changes are marked **Breaking**.
 
 ## [Unreleased]
 
-API review before 1.0. Most changes only need a search and replace; see
+## [1.0.0] - 2026-12-02
+
+The first stable version. The public API was reviewed and is now kept compatible within 1.x: every public type and
+member is listed in `PublicAPI.Shipped.txt` of its package, and the build checks it.
+
+The changes from 0.3.0 below are mostly renames that need a search and replace; see
 [docs/migration-from-structr.md](https://github.com/monankov/lintel/blob/main/docs/migration-from-structr.md).
+The packages were tested on a real application that moved from Structr.
 
 ### Changed
 
@@ -54,8 +60,18 @@ API review before 1.0. Most changes only need a search and replace; see
   (`RegexMatch`, ...). The client-side value stays `RegExMatch`, so existing validation scripts work.
 - **Breaking** (`Lintel.Settings`): `SettingsProvider.LogFirstAccess()` is renamed to `RememberStorageState()`; it is
   called after every load and save, and logs nothing.
+- **Breaking** (`Lintel.AspNetCore`): the form tag helpers that change standard elements are opt-in.
+  `<input|select|textarea asp-for>` gets Bootstrap classes and `<label asp-for>` gets the required marker only with
+  `asp-form-control="true"` / `asp-required-marker="true"`, or for all elements with
+  `FormControlOptions.ApplyToAll` / `RequiredLabelOptions.ApplyToAll`. Before, `@addTagHelper *, Lintel.AspNetCore`
+  changed every form of the application.
 - The package READMEs on nuget.org link to the GitHub repository and the list of packages.
 - The `Lintel.Primitives` README explains when `Guid.CreateVersion7()` is enough instead of sequential GUIDs.
+
+### Fixed
+
+- The packages require .NET 10.0.0 libraries (EF Core, Microsoft.Extensions, Data Protection), not the latest patch.
+  Before, an application on an older 10.0.x patch could not install them (NU1605, package downgrade).
 
 ## [0.3.0] - 2026-12-02
 
@@ -87,7 +103,8 @@ First release: ten packages for .NET 10, the successor of [Structr](https://gith
 See the [README](https://github.com/monankov/lintel#readme) for the list of packages and the
 [migration guide](https://github.com/monankov/lintel/blob/main/docs/migration-from-structr.md) for moving from Structr.
 
-[Unreleased]: https://github.com/monankov/lintel/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/monankov/lintel/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/monankov/lintel/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/monankov/lintel/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/monankov/lintel/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/monankov/lintel/releases/tag/v0.1.0

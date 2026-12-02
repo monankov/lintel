@@ -11,6 +11,13 @@ namespace Lintel.AspNetCore.TagHelpers;
 /// </summary>
 public class FormControlOptions
 {
+    /// <summary>
+    /// Whether every <c>input</c>, <c>textarea</c> and <c>select</c> with <c>asp-for</c> gets the classes.
+    /// Default: <see langword="false"/>, only fields with <c>asp-form-control="true"</c> get them, so adding the tag
+    /// helpers of this package does not change existing forms.
+    /// </summary>
+    public bool ApplyToAll { get; set; }
+
     /// <summary>Text-like inputs (text, email, date, number, file, ...) and textarea. Default: <c>form-control</c>.</summary>
     public string? ControlCssClass { get; set; } = "form-control";
 
@@ -29,8 +36,13 @@ public class FormControlOptions
 
 /// <summary>
 /// Adds form classes to <c>input</c>, <c>textarea</c> and <c>select</c> with <c>asp-for</c>, by element and input type,
-/// and the invalid class when <c>ModelState</c> has an error for the field. <c>asp-form-control="false"</c> turns it off.
+/// and the invalid class when <c>ModelState</c> has an error for the field.
 /// </summary>
+/// <example>
+/// For one field: <c>&lt;input asp-for="Name" asp-form-control="true" /&gt;</c>. For all fields:
+/// <c>services.Configure&lt;FormControlOptions&gt;(o =&gt; o.ApplyToAll = true)</c>, and
+/// <c>asp-form-control="false"</c> turns it off for one field.
+/// </example>
 /// <remarks>
 /// <para>
 /// Hidden inputs and buttons (<c>submit</c>, <c>reset</c>, <c>button</c>, <c>image</c>) get no classes. The input type is
@@ -76,9 +88,9 @@ public class FormControlTagHelper : TagHelper
     [HtmlAttributeName(ForAttributeName)]
     public ModelExpression For { get; set; } = default!;
 
-    /// <summary>Whether classes are added. Default: <see langword="true"/>.</summary>
+    /// <summary>Whether classes are added to this field. Default: <see cref="FormControlOptions.ApplyToAll"/>.</summary>
     [HtmlAttributeName("asp-form-control")]
-    public bool Enabled { get; set; } = true;
+    public bool? Enabled { get; set; }
 
     /// <summary>The view context.</summary>
     [ViewContext]
@@ -90,7 +102,7 @@ public class FormControlTagHelper : TagHelper
     {
         ArgumentNullException.ThrowIfNull(output);
 
-        if (!Enabled)
+        if (!(Enabled ?? _options.ApplyToAll))
         {
             return;
         }

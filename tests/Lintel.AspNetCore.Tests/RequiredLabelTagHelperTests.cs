@@ -40,7 +40,8 @@ public class RequiredLabelTagHelperTests
     private static readonly IServiceProvider _services = new ServiceCollection().AddMvc().Services.BuildServiceProvider();
 
     private static string Render<TValue>(Form? model, Expression<Func<Form, TValue>> expression,
-        Action<ModelStateDictionary>? posted = null, string prefix = "", bool? required = null, RequiredLabelOptions? options = null)
+        Action<ModelStateDictionary>? posted = null, string prefix = "", bool? required = null, RequiredLabelOptions? options = null,
+        bool? enabled = true)
     {
         var metadataProvider = _services.GetRequiredService<IModelMetadataProvider>();
         var modelState = new ModelStateDictionary();
@@ -54,6 +55,7 @@ public class RequiredLabelTagHelperTests
         {
             For = _services.GetRequiredService<ModelExpressionProvider>().CreateModelExpression(viewData, expression),
             Required = required,
+            Enabled = enabled,
             ViewContext = viewContext,
         };
         var output = Output("label");
@@ -130,5 +132,17 @@ public class RequiredLabelTagHelperTests
 
         withoutOptions.Should().Throw<ArgumentNullException>();
         withoutOutput.Should().Throw<ArgumentNullException>();
+    }
+
+    [Fact]
+    public void Without_attribute_labels_are_checked_only_when_options_apply_to_all()
+    {
+        Render(new Form(), f => f.Name, enabled: null).Should().Be("<label></label>", "the tag helper is opt-in");
+        Render(new Form(), f => f.Name, enabled: null, options: new RequiredLabelOptions { ApplyToAll = true })
+            .Should().Be("<label>" + Marker + "</label>");
+        Render(new Form(), f => f.Name, enabled: false, options: new RequiredLabelOptions { ApplyToAll = true })
+            .Should().Be("<label></label>");
+        Render(new Form(), f => f.Count, enabled: null, required: true).Should().Be("<label>" + Marker + "</label>",
+            "asp-required=\"true\" shows the marker without opting in");
     }
 }

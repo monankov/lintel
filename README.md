@@ -15,8 +15,8 @@ domain base types, EF Core and ASP.NET Core integrations.
 Lintel is the successor of [Structr](https://github.com/askalione/Structr): only the parts that the modern
 .NET platform does not provide out of the box were carried over and rewritten for `net10.0`.
 
-> Status: **0.x** — the packages are on NuGet and covered by tests, but the API may still change between
-> minor versions until 1.0.
+Versions follow [Semantic Versioning](https://semver.org/): within 1.x the public API stays compatible, and breaking
+changes come only in a new major version. All packages share one version.
 
 Each package has its own README with examples (the links in the table below). Moving a project from Structr:
 [docs/migration-from-structr.md](docs/migration-from-structr.md). Changes in each version:

@@ -67,4 +67,12 @@ All packages share one version, taken from the git tag (MinVer).
 5. After the release, set `PackageValidationBaselineVersion` in `src/Directory.Build.props` to `x.y.z` and delete all
    `src/*/CompatibilitySuppressions.xml` files.
 
-Before 1.0, a minor version (0.x.0) may contain breaking changes; a patch version (0.x.y) never does.
+Versions follow [Semantic Versioning](https://semver.org/):
+
+- a patch version (1.0.x) fixes bugs and does not change the public API;
+- a minor version (1.x.0) may add API, but does not break it;
+- a breaking change waits for the next major version (2.0.0). Until then, mark the old API `[Obsolete]` and add the
+  new one next to it.
+
+The build helps: package validation stops on a breaking change, and PublicApiAnalyzers show every API change in the
+diff.

@@ -1,1 +1,50 @@
 #nullable enable
+const Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsIdGenerator.Digits = 4 -> int
+const Lintel.EntityFrameworkCore.SoftDeleteQueryFilter.Name = "Lintel.SoftDelete" -> string!
+Lintel.EntityFrameworkCore.AuditSaveChangesInterceptor
+Lintel.EntityFrameworkCore.AuditSaveChangesInterceptor.AuditSaveChangesInterceptor(System.TimeProvider? timeProvider = null, Lintel.EntityFrameworkCore.AuditSignProvider? signProvider = null) -> void
+Lintel.EntityFrameworkCore.AuditSignProvider
+Lintel.EntityFrameworkCore.DbContextExtensions
+Lintel.EntityFrameworkCore.DbContextOptionsExtensions
+Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsDbContextOptionsBuilderExtensions
+Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsIdGenerator
+Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsIdGenerator.GenerateId(string! name) -> string!
+Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsIdGenerator.GetName(string! id) -> string!
+Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsIdGenerator.IsValidId(string! value) -> bool
+Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsIdGenerator.SequentialMigrationsIdGenerator(Microsoft.EntityFrameworkCore.Infrastructure.ICurrentDbContext! currentContext, Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptions! options) -> void
+Lintel.EntityFrameworkCore.ModelBuilderExtensions
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.AddSoftDeleteQueryFilter.get -> bool
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.AddSoftDeleteQueryFilter.set -> void
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.AuditableConfigurationOptions() -> void
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.SignedColumnIsRequired.get -> bool
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.SignedColumnIsRequired.set -> void
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.SignedColumnMaxLength.get -> int
+Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions.SignedColumnMaxLength.set -> void
+Lintel.EntityFrameworkCore.Options.ComplexValueObjectConfigurationOptions
+Lintel.EntityFrameworkCore.Options.ComplexValueObjectConfigurationOptions.ComplexValueObjectConfigurationOptions() -> void
+Lintel.EntityFrameworkCore.Options.ComplexValueObjectConfigurationOptions.Configure.get -> System.Action<Microsoft.EntityFrameworkCore.Metadata.IMutableEntityType!, string!, Microsoft.EntityFrameworkCore.Metadata.Builders.ComplexPropertyBuilder!>?
+Lintel.EntityFrameworkCore.Options.ComplexValueObjectConfigurationOptions.Configure.set -> void
+Lintel.EntityFrameworkCore.Options.EntityConfigurationOptions
+Lintel.EntityFrameworkCore.Options.EntityConfigurationOptions.Configure.get -> System.Action<Microsoft.EntityFrameworkCore.Metadata.IMutableEntityType!, Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder!>?
+Lintel.EntityFrameworkCore.Options.EntityConfigurationOptions.Configure.set -> void
+Lintel.EntityFrameworkCore.Options.EntityConfigurationOptions.EntityConfigurationOptions() -> void
+Lintel.EntityFrameworkCore.Options.OwnedValueObjectConfigurationOptions
+Lintel.EntityFrameworkCore.Options.OwnedValueObjectConfigurationOptions.Configure.get -> System.Action<Microsoft.EntityFrameworkCore.Metadata.IMutableEntityType!, string!, Microsoft.EntityFrameworkCore.Metadata.Builders.OwnedNavigationBuilder!>?
+Lintel.EntityFrameworkCore.Options.OwnedValueObjectConfigurationOptions.Configure.set -> void
+Lintel.EntityFrameworkCore.Options.OwnedValueObjectConfigurationOptions.OwnedValueObjectConfigurationOptions() -> void
+Lintel.EntityFrameworkCore.QueryableExtensions
+Lintel.EntityFrameworkCore.SoftDeleteQueryFilter
+override Lintel.EntityFrameworkCore.AuditSaveChangesInterceptor.SavingChanges(Microsoft.EntityFrameworkCore.Diagnostics.DbContextEventData! eventData, Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int> result) -> Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int>
+override Lintel.EntityFrameworkCore.AuditSaveChangesInterceptor.SavingChangesAsync(Microsoft.EntityFrameworkCore.Diagnostics.DbContextEventData! eventData, Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int> result, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Microsoft.EntityFrameworkCore.Diagnostics.InterceptionResult<int>>
+static Lintel.EntityFrameworkCore.DbContextExtensions.Audit(this Microsoft.EntityFrameworkCore.DbContext! context, System.TimeProvider? timeProvider = null, Lintel.EntityFrameworkCore.AuditSignProvider? signProvider = null) -> Microsoft.EntityFrameworkCore.DbContext!
+static Lintel.EntityFrameworkCore.DbContextOptionsExtensions.GetService<T>(this Microsoft.EntityFrameworkCore.DbContextOptions! options) -> T?
+static Lintel.EntityFrameworkCore.Migrations.SequentialMigrationsDbContextOptionsBuilderExtensions.UseSequentialMigrationIds(this Microsoft.EntityFrameworkCore.DbContextOptionsBuilder! builder) -> Microsoft.EntityFrameworkCore.DbContextOptionsBuilder!
+static Lintel.EntityFrameworkCore.ModelBuilderExtensions.ApplyAuditableConfiguration(this Microsoft.EntityFrameworkCore.ModelBuilder! builder, System.Action<Lintel.EntityFrameworkCore.Options.AuditableConfigurationOptions!>? configureOptions = null) -> Microsoft.EntityFrameworkCore.ModelBuilder!
+static Lintel.EntityFrameworkCore.ModelBuilderExtensions.ApplyEntityConfiguration(this Microsoft.EntityFrameworkCore.ModelBuilder! builder, System.Action<Lintel.EntityFrameworkCore.Options.EntityConfigurationOptions!>? configureOptions = null) -> Microsoft.EntityFrameworkCore.ModelBuilder!
+static Lintel.EntityFrameworkCore.ModelBuilderExtensions.ApplyValueObjectsAsComplexTypes(this Microsoft.EntityFrameworkCore.ModelBuilder! builder, System.Action<Lintel.EntityFrameworkCore.Options.ComplexValueObjectConfigurationOptions!>? configureOptions = null) -> Microsoft.EntityFrameworkCore.ModelBuilder!
+static Lintel.EntityFrameworkCore.ModelBuilderExtensions.ApplyValueObjectsAsOwnedTypes(this Microsoft.EntityFrameworkCore.ModelBuilder! builder, System.Action<Lintel.EntityFrameworkCore.Options.OwnedValueObjectConfigurationOptions!>? configureOptions = null) -> Microsoft.EntityFrameworkCore.ModelBuilder!
+static Lintel.EntityFrameworkCore.ModelBuilderExtensions.GetEntityTypes(this Microsoft.EntityFrameworkCore.ModelBuilder! builder, System.Type! type, System.Func<Microsoft.EntityFrameworkCore.Metadata.IMutableEntityType!, bool>? filter = null) -> System.Collections.Generic.IReadOnlyList<Microsoft.EntityFrameworkCore.Metadata.IMutableEntityType!>!
+static Lintel.EntityFrameworkCore.QueryableExtensions.ToPagedListAsync<T>(this System.Linq.IQueryable<T>! source, int pageNumber, int pageSize, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Lintel.Querying.PagedList<T>!>!
+static Lintel.EntityFrameworkCore.SoftDeleteQueryFilter.IncludeSoftDeleted<T>(this System.Linq.IQueryable<T!>! source) -> System.Linq.IQueryable<T!>!
+virtual Lintel.EntityFrameworkCore.AuditSignProvider.Invoke() -> string?

@@ -1,1 +1,65 @@
 #nullable enable
+abstract Lintel.Settings.SettingsProvider<TSettings>.IsSettingsModified() -> bool
+abstract Lintel.Settings.SettingsProvider<TSettings>.LoadSettings() -> TSettings!
+abstract Lintel.Settings.SettingsProvider<TSettings>.RememberStorageState() -> void
+abstract Lintel.Settings.SettingsProvider<TSettings>.UpdateSettings(TSettings! settings) -> void
+Lintel.Settings.ISettings<TSettings>
+Lintel.Settings.ISettings<TSettings>.Value.get -> TSettings!
+Lintel.Settings.ISettingsWriter<TSettings>
+Lintel.Settings.ISettingsWriter<TSettings>.Update(System.Action<TSettings!>! changes) -> void
+Lintel.Settings.Providers.FileSettingsProvider<TSettings>
+Lintel.Settings.Providers.FileSettingsProvider<TSettings>.FileSettingsProvider(string! path, Lintel.Settings.SettingsProviderOptions! options) -> void
+Lintel.Settings.Providers.FileSettingsProvider<TSettings>.Path.get -> string!
+Lintel.Settings.Providers.FileSettingsProvider<TSettings>.ValidatePathOrThrow() -> void
+Lintel.Settings.Providers.FileSettingsProvider<TSettings>.WriteAtomically(System.Action<System.IO.Stream!>! write) -> void
+Lintel.Settings.Providers.InMemorySettingsProvider<TSettings>
+Lintel.Settings.Providers.InMemorySettingsProvider<TSettings>.InMemorySettingsProvider(TSettings! settings, Lintel.Settings.SettingsProviderOptions! options) -> void
+Lintel.Settings.Providers.JsonSettingsProvider<TSettings>
+Lintel.Settings.Providers.JsonSettingsProvider<TSettings>.JsonSettingsProvider(string! path, Lintel.Settings.SettingsProviderOptions! options) -> void
+Lintel.Settings.Providers.XmlSettingsProvider<TSettings>
+Lintel.Settings.Providers.XmlSettingsProvider<TSettings>.XmlSettingsProvider(string! path, Lintel.Settings.SettingsProviderOptions! options) -> void
+Lintel.Settings.SettingAttribute
+Lintel.Settings.SettingAttribute.Alias.get -> string?
+Lintel.Settings.SettingAttribute.Alias.set -> void
+Lintel.Settings.SettingAttribute.DefaultValue.get -> object?
+Lintel.Settings.SettingAttribute.DefaultValue.set -> void
+Lintel.Settings.SettingAttribute.EncryptionPassphrase.get -> string?
+Lintel.Settings.SettingAttribute.EncryptionPassphrase.set -> void
+Lintel.Settings.SettingAttribute.Protected.get -> bool
+Lintel.Settings.SettingAttribute.Protected.set -> void
+Lintel.Settings.SettingAttribute.SettingAttribute() -> void
+Lintel.Settings.SettingsProvider<TSettings>
+Lintel.Settings.SettingsProvider<TSettings>.GetSettings() -> TSettings!
+Lintel.Settings.SettingsProvider<TSettings>.Options.get -> Lintel.Settings.SettingsProviderOptions!
+Lintel.Settings.SettingsProvider<TSettings>.SetSettings(TSettings! settings) -> void
+Lintel.Settings.SettingsProvider<TSettings>.SettingsProvider(Lintel.Settings.SettingsProviderOptions! options) -> void
+Lintel.Settings.SettingsProviderOptions
+Lintel.Settings.SettingsProviderOptions.Cache.get -> bool
+Lintel.Settings.SettingsProviderOptions.Cache.set -> void
+Lintel.Settings.SettingsProviderOptions.DataProtector.get -> Microsoft.AspNetCore.DataProtection.IDataProtector?
+Lintel.Settings.SettingsProviderOptions.DataProtector.set -> void
+Lintel.Settings.SettingsProviderOptions.SettingsProviderOptions() -> void
+Lintel.Settings.SettingsServiceBuilder
+Lintel.Settings.SettingsServiceBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Lintel.Settings.SettingsServiceBuilder.SettingsServiceBuilder(Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> void
+Lintel.Settings.SettingsServiceBuilderExtensions
+Lintel.Settings.SettingsServiceCollectionExtensions
+override Lintel.Settings.Providers.FileSettingsProvider<TSettings>.IsSettingsModified() -> bool
+override Lintel.Settings.Providers.FileSettingsProvider<TSettings>.RememberStorageState() -> void
+override Lintel.Settings.Providers.InMemorySettingsProvider<TSettings>.IsSettingsModified() -> bool
+override Lintel.Settings.Providers.InMemorySettingsProvider<TSettings>.LoadSettings() -> TSettings!
+override Lintel.Settings.Providers.InMemorySettingsProvider<TSettings>.RememberStorageState() -> void
+override Lintel.Settings.Providers.InMemorySettingsProvider<TSettings>.UpdateSettings(TSettings! settings) -> void
+override Lintel.Settings.Providers.JsonSettingsProvider<TSettings>.LoadSettings() -> TSettings!
+override Lintel.Settings.Providers.JsonSettingsProvider<TSettings>.UpdateSettings(TSettings! settings) -> void
+override Lintel.Settings.Providers.XmlSettingsProvider<TSettings>.LoadSettings() -> TSettings!
+override Lintel.Settings.Providers.XmlSettingsProvider<TSettings>.UpdateSettings(TSettings! settings) -> void
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddInMemory<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, TSettings! settings, System.Action<Lintel.Settings.SettingsProviderOptions!>? configure = null) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddInMemory<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, TSettings! settings, System.Action<System.IServiceProvider!, Lintel.Settings.SettingsProviderOptions!>? configure) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddJson<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, string! path, System.Action<Lintel.Settings.SettingsProviderOptions!>? configure = null) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddJson<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, string! path, System.Action<System.IServiceProvider!, Lintel.Settings.SettingsProviderOptions!>? configure) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddProvider<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, Lintel.Settings.SettingsProvider<TSettings!>! provider) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddProvider<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, System.Func<System.IServiceProvider!, Lintel.Settings.SettingsProvider<TSettings!>!>! providerFactory) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddXml<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, string! path, System.Action<Lintel.Settings.SettingsProviderOptions!>? configure = null) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceBuilderExtensions.AddXml<TSettings>(this Lintel.Settings.SettingsServiceBuilder! builder, string! path, System.Action<System.IServiceProvider!, Lintel.Settings.SettingsProviderOptions!>? configure) -> Lintel.Settings.SettingsServiceBuilder!
+static Lintel.Settings.SettingsServiceCollectionExtensions.AddSettings(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Lintel.Settings.SettingsServiceBuilder!

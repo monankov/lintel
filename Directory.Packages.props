@@ -6,6 +6,10 @@
          src/Directory.Build.props, so that their .nuspec lists only real dependencies. -->
     <CentralPackageTransitivePinningEnabled Condition="'$(CentralPackageTransitivePinningEnabled)' == ''">true</CentralPackageTransitivePinningEnabled>
     <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+    <!-- Packages (src/) require the lowest .NET 10 version, so that applications on any 10.0.x patch can use them;
+         tests run with the latest patch. -->
+    <LintelDependencyVersion Condition="'$(IsPackable)' == 'true'">10.0.0</LintelDependencyVersion>
+    <LintelDependencyVersion Condition="'$(IsPackable)' != 'true'">$(MicrosoftExtensionsVersion)</LintelDependencyVersion>
   </PropertyGroup>
 
   <!-- Build / packaging (applied to every packable project in src/) -->
@@ -16,10 +20,10 @@
 
   <!-- Runtime dependencies (referenced by packages in src/) -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
-    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(MicrosoftExtensionsVersion)" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(LintelDependencyVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.Abstractions" Version="$(LintelDependencyVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(LintelDependencyVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(LintelDependencyVersion)" />
     <PackageVersion Include="Stateless" Version="5.21.0" />
   </ItemGroup>
 

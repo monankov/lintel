@@ -3,6 +3,7 @@ using Lintel.AspNetCore.ModelBinding;
 using Lintel.AspNetCore.Navigation;
 using Lintel.AspNetCore.Rewrite;
 using Lintel.AspNetCore.Routing;
+using Lintel.AspNetCore.TagHelpers;
 using Microsoft.AspNetCore.Rewrite;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,9 @@ builder.Services
     .AddRazorPages().Services
     .AddAspNetCore()
     .AddAspNetCoreValidation()
+    // The form tag helpers are opt-in; the test application turns them on for all fields.
+    .Configure<FormControlOptions>(options => options.ApplyToAll = true)
+    .Configure<RequiredLabelOptions>(options => options.ApplyToAll = true)
     .AddRouting(options =>
     {
         options.LowercaseUrls = true;

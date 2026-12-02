@@ -1,1 +1,77 @@
 #nullable enable
+abstract Lintel.Domain.CompositeEntity<TEntity>.GetCompositeId() -> object?
+abstract Lintel.Domain.Entity<TEntity>.Equals(TEntity? other) -> bool
+abstract Lintel.Domain.Entity<TEntity>.GenerateHashCode() -> int
+abstract Lintel.Domain.Entity<TEntity>.IsTransient() -> bool
+const Lintel.Domain.AuditableProperties.CreatedBy = "CreatedBy" -> string!
+const Lintel.Domain.AuditableProperties.DateCreated = "DateCreated" -> string!
+const Lintel.Domain.AuditableProperties.DateDeleted = "DateDeleted" -> string!
+const Lintel.Domain.AuditableProperties.DateModified = "DateModified" -> string!
+const Lintel.Domain.AuditableProperties.DeletedBy = "DeletedBy" -> string!
+const Lintel.Domain.AuditableProperties.ModifiedBy = "ModifiedBy" -> string!
+Lintel.Domain.AuditableEntity<TEntity, TKey>
+Lintel.Domain.AuditableEntity<TEntity, TKey>.AuditableEntity() -> void
+Lintel.Domain.AuditableEntity<TEntity, TKey>.DateCreated.get -> System.DateTime
+Lintel.Domain.AuditableEntity<TEntity, TKey>.DateCreated.set -> void
+Lintel.Domain.AuditableEntity<TEntity, TKey>.DateModified.get -> System.DateTime
+Lintel.Domain.AuditableEntity<TEntity, TKey>.DateModified.set -> void
+Lintel.Domain.AuditableEntity<TEntity>
+Lintel.Domain.AuditableEntity<TEntity>.AuditableEntity() -> void
+Lintel.Domain.AuditableEntity<TEntity>.DateCreated.get -> System.DateTime
+Lintel.Domain.AuditableEntity<TEntity>.DateCreated.set -> void
+Lintel.Domain.AuditableEntity<TEntity>.DateModified.get -> System.DateTime
+Lintel.Domain.AuditableEntity<TEntity>.DateModified.set -> void
+Lintel.Domain.AuditableProperties
+Lintel.Domain.CompositeEntity<TEntity>
+Lintel.Domain.CompositeEntity<TEntity>.CompositeEntity() -> void
+Lintel.Domain.Entity<TEntity, TKey>
+Lintel.Domain.Entity<TEntity, TKey>.Entity() -> void
+Lintel.Domain.Entity<TEntity>
+Lintel.Domain.Entity<TEntity>.Entity() -> void
+Lintel.Domain.IAuditable
+Lintel.Domain.ICreatable
+Lintel.Domain.ICreatable.DateCreated.get -> System.DateTime
+Lintel.Domain.IModifiable
+Lintel.Domain.IModifiable.DateModified.get -> System.DateTime
+Lintel.Domain.ISignedCreatable
+Lintel.Domain.ISignedCreatable.CreatedBy.get -> string?
+Lintel.Domain.ISignedModifiable
+Lintel.Domain.ISignedModifiable.ModifiedBy.get -> string?
+Lintel.Domain.ISignedSoftDeletable
+Lintel.Domain.ISignedSoftDeletable.DeletedBy.get -> string?
+Lintel.Domain.ISoftDeletable
+Lintel.Domain.ISoftDeletable.DateDeleted.get -> System.DateTime?
+Lintel.Domain.IUndeletable
+Lintel.Domain.SignedAuditableEntity<TEntity, TKey>
+Lintel.Domain.SignedAuditableEntity<TEntity, TKey>.CreatedBy.get -> string?
+Lintel.Domain.SignedAuditableEntity<TEntity, TKey>.CreatedBy.set -> void
+Lintel.Domain.SignedAuditableEntity<TEntity, TKey>.ModifiedBy.get -> string?
+Lintel.Domain.SignedAuditableEntity<TEntity, TKey>.ModifiedBy.set -> void
+Lintel.Domain.SignedAuditableEntity<TEntity, TKey>.SignedAuditableEntity() -> void
+Lintel.Domain.SignedAuditableEntity<TEntity>
+Lintel.Domain.SignedAuditableEntity<TEntity>.CreatedBy.get -> string?
+Lintel.Domain.SignedAuditableEntity<TEntity>.CreatedBy.set -> void
+Lintel.Domain.SignedAuditableEntity<TEntity>.ModifiedBy.get -> string?
+Lintel.Domain.SignedAuditableEntity<TEntity>.ModifiedBy.set -> void
+Lintel.Domain.SignedAuditableEntity<TEntity>.SignedAuditableEntity() -> void
+Lintel.Domain.ValueObject<TValueObject>
+Lintel.Domain.ValueObject<TValueObject>.ValueObject() -> void
+override Lintel.Domain.CompositeEntity<TEntity>.Equals(TEntity? other) -> bool
+override Lintel.Domain.CompositeEntity<TEntity>.GenerateHashCode() -> int
+override Lintel.Domain.CompositeEntity<TEntity>.IsTransient() -> bool
+override Lintel.Domain.CompositeEntity<TEntity>.ToString() -> string!
+override Lintel.Domain.Entity<TEntity, TKey>.Equals(TEntity? other) -> bool
+override Lintel.Domain.Entity<TEntity, TKey>.GenerateHashCode() -> int
+override Lintel.Domain.Entity<TEntity, TKey>.IsTransient() -> bool
+override Lintel.Domain.Entity<TEntity, TKey>.ToString() -> string!
+override Lintel.Domain.Entity<TEntity>.Equals(object? obj) -> bool
+override Lintel.Domain.Entity<TEntity>.GetHashCode() -> int
+override Lintel.Domain.ValueObject<TValueObject>.Equals(object? obj) -> bool
+override Lintel.Domain.ValueObject<TValueObject>.GetHashCode() -> int
+static Lintel.Domain.Entity<TEntity>.operator !=(Lintel.Domain.Entity<TEntity!>? left, Lintel.Domain.Entity<TEntity!>? right) -> bool
+static Lintel.Domain.Entity<TEntity>.operator ==(Lintel.Domain.Entity<TEntity!>? left, Lintel.Domain.Entity<TEntity!>? right) -> bool
+static Lintel.Domain.ValueObject<TValueObject>.operator !=(Lintel.Domain.ValueObject<TValueObject!>? left, Lintel.Domain.ValueObject<TValueObject!>? right) -> bool
+static Lintel.Domain.ValueObject<TValueObject>.operator ==(Lintel.Domain.ValueObject<TValueObject!>? left, Lintel.Domain.ValueObject<TValueObject!>? right) -> bool
+virtual Lintel.Domain.Entity<TEntity, TKey>.Id.get -> TKey
+virtual Lintel.Domain.Entity<TEntity, TKey>.Id.set -> void
+virtual Lintel.Domain.ValueObject<TValueObject>.Equals(TValueObject? other) -> bool

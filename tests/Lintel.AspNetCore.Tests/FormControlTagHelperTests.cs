@@ -19,7 +19,7 @@ public class FormControlTagHelperTests
     private static readonly IServiceProvider _services = new ServiceCollection().AddMvc().Services.BuildServiceProvider();
 
     private static string Render(string tagName, string? type = null, string? error = null, string prefix = "",
-        bool enabled = true, FormControlOptions? options = null, string? cssClass = null)
+        bool? enabled = true, FormControlOptions? options = null, string? cssClass = null)
     {
         var modelState = new ModelStateDictionary();
         if (error is not null)
@@ -115,5 +115,15 @@ public class FormControlTagHelperTests
 
         withoutOptions.Should().Throw<ArgumentNullException>();
         withoutOutput.Should().Throw<ArgumentNullException>();
+    }
+
+    [Fact]
+    public void Without_attribute_classes_are_added_only_when_options_apply_to_all()
+    {
+        Render("input", "text", enabled: null).Should().Be("""<input type="text" />""", "the tag helper is opt-in");
+        Render("input", "text", enabled: null, options: new FormControlOptions { ApplyToAll = true })
+            .Should().Be("""<input type="text" class="form-control" />""");
+        Render("input", "text", enabled: false, options: new FormControlOptions { ApplyToAll = true })
+            .Should().Be("""<input type="text" />""");
     }
 }

@@ -39,12 +39,28 @@ The links keep the other query values. A new page size starts again from the fir
 
 ## Forms
 
-These tag helpers work on their own once they are imported:
+Two tag helpers change standard form elements. They are off by default, so importing the tag helpers of this
+package does not change existing forms:
 
-- `<label asp-for>` gets an asterisk for `[Required]` and for `[RequiredIf...]` when its condition is met
-  (`asp-required="false"` turns it off).
+- `<label asp-for>` gets an asterisk for `[Required]` and for `[RequiredIf...]` when its condition is met.
 - `<input>`, `<textarea>` and `<select>` with `asp-for` get `form-control`, `form-select` or `form-check-input`,
   and `is-invalid` when the field has an error.
+
+Turn them on for one element or for all of them:
+
+```cshtml
+<label asp-for="Name" asp-required-marker="true"></label>
+<input asp-for="Name" asp-form-control="true" />
+```
+
+```csharp
+builder.Services.Configure<FormControlOptions>(o => o.ApplyToAll = true);    // all fields; asp-form-control="false" skips one
+builder.Services.Configure<RequiredLabelOptions>(o => o.ApplyToAll = true);  // all labels; asp-required-marker="false" skips one
+```
+
+`asp-required="true"` or `"false"` on a label sets the marker by hand and works without turning anything on.
+
+Other form tag helpers are used explicitly:
 
 ```cshtml
 <validation-summary />                                  @* form errors in an alert; nothing when there are none *@

@@ -106,6 +106,29 @@ jobs:
           name: packages
           path: artifacts/*
 
+      # The section of CHANGELOG.md for the tag version (## [x.y.z] ...) becomes the text of the GitHub release.
+      # Checked before publishing: a release without notes stops here.
+      - name: Release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^\[[^]]+\]: / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error file=CHANGELOG.md::No section '## [$version]' in CHANGELOG.md"
+            exit 1
+          fi
+          cat release-notes.md
+      - uses: actions/upload-artifact@v7
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-notes
+          path: release-notes.md
+
       # A tag v* publishes the packages (and their .snupkg symbols) to NuGet with Trusted Publishing:
       # no stored API key, nuget.org trusts this workflow (policy: owner monankov, repository lintel, workflow ci.yml).
       # Requires the repository secret NUGET_USER: the nuget.org user name (profile name, not email).
@@ -121,3 +144,28 @@ jobs:
         run: dotnet nuget push "artifacts/*.nupkg" -k "$NUGET_API_KEY" -s https://api.nuget.org/v3/index.json --skip-duplicate
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+
+  # A GitHub release for a tag v*: notes from CHANGELOG.md, packages attached. A tag with a suffix (v1.0.0-rc.1) is
+  # marked as a pre-release.
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: artifacts
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-notes
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" artifacts/* --repo "$GITHUB_REPOSITORY" \
+            --title "Lintel ${GITHUB_REF_NAME#v}" --notes-file release-notes.md --verify-tag $prerelease

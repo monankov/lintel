@@ -19,7 +19,8 @@ Lintel is the successor of [Structr](https://github.com/askalione/Structr): only
 > minor versions until 1.0.
 
 Each package has its own README with examples (the links in the table below). Moving a project from Structr:
-[docs/migration-from-structr.md](docs/migration-from-structr.md).
+[docs/migration-from-structr.md](docs/migration-from-structr.md). Changes in each version:
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Packages
 
@@ -70,6 +71,11 @@ dotnet reportgenerator "-reports:TestResults/*.cobertura.xml" "-targetdir:TestRe
 
 The report is `TestResults/coverage/index.html`. Only `Lintel.*` assemblies are measured (`tests/coverage.config`).
 CI fails when line coverage drops below 95% or branch coverage below 85%.
+
+### Contributing and releases
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): how to describe changes, how breaking changes are checked (package
+validation) and how a version is released.
 
 ## License
 

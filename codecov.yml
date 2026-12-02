@@ -1,0 +1,13 @@
+# Codecov checks on commits and pull requests (https://docs.codecov.com/docs/codecovyml-reference).
+coverage:
+  status:
+    # Overall coverage may drop by at most 0.5% compared with the base commit.
+    project:
+      default:
+        target: auto
+        threshold: 0.5%
+    # Changed lines need at least 90% coverage (by default it is the overall coverage, about 95%, which fails
+    # commits that only reformat old code with a rare branch).
+    patch:
+      default:
+        target: 90%

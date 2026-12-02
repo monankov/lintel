@@ -207,5 +207,29 @@ public sealed class JsonSettingsProviderTests : IDisposable
         act.Should().NotThrow();
     }
 
+    public class ComputedSettings
+    {
+        public string? Name { get; set; }
+
+        public string Upper => Name?.ToUpperInvariant() ?? "";
+
+        public char this[int index] => Upper[index];
+    }
+
+    [Fact]
+    public void Cache_update_copies_only_writable_properties()
+    {
+        var path = _temp.File("computed.json", """{ "Name": "first" }""");
+        var provider = new JsonSettingsProvider<ComputedSettings>(path, new SettingsProviderOptions { Cache = true });
+        var cached = provider.GetSettings();
+
+        provider.SetSettings(new ComputedSettings { Name = "second" });
+
+        provider.GetSettings().Should().BeSameAs(cached);
+        cached.Name.Should().Be("second");
+        cached.Upper.Should().Be("SECOND", "a computed property follows the copied value");
+        cached[0].Should().Be('S');
+    }
+
     public void Dispose() => _temp.Dispose();
 }

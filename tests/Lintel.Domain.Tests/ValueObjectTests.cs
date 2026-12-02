@@ -17,6 +17,12 @@ public class ValueObjectTests
         public int Size { get; set; }
 
         public int this[int index] => _values[index];
+
+        // Write-only: there is nothing to compare.
+        public int Ignored
+        {
+            set => _values[0] = value;
+        }
     }
 
     public static TheoryData<Address, Address?, bool> EqualityData()
@@ -87,9 +93,9 @@ public class ValueObjectTests
     }
 
     [Fact]
-    public void Indexers_are_ignored()
+    public void Indexers_and_write_only_properties_are_ignored()
     {
-        var act = () => new WithIndexer { Size = 1 }.Equals(new WithIndexer { Size = 1 });
+        var act = () => new WithIndexer { Size = 1, Ignored = 5 }.Equals(new WithIndexer { Size = 1 });
 
         act.Should().NotThrow().Which.Should().BeTrue();
     }

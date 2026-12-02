@@ -21,6 +21,13 @@
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
 
+    <!-- Package validation: dotnet pack compares the public API with the baseline version on nuget.org and fails on
+         breaking changes. Intended breaking changes are listed in CompatibilitySuppressions.xml next to the project
+         (dotnet pack -p:ApiCompatGenerateSuppressionFile=true). After a release, set the baseline to the new version
+         and delete the suppression files. See CONTRIBUTING.md, "Releasing". -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>0.2.0</PackageValidationBaselineVersion>
+
     <MinVerTagPrefix>v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>

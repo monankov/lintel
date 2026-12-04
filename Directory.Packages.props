@@ -8,7 +8,7 @@
     <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
     <!-- Packages (src/) require the lowest .NET 10 version, so that applications on any 10.0.x patch can use them;
          tests run with the latest patch. -->
-    <LintelDependencyVersion Condition="'$(IsPackable)' == 'true'">10.0.0</LintelDependencyVersion>
+    <LintelDependencyVersion Condition="'$(IsPackable)' == 'true'">10.0.15</LintelDependencyVersion>
     <LintelDependencyVersion Condition="'$(IsPackable)' != 'true'">$(MicrosoftExtensionsVersion)</LintelDependencyVersion>
   </PropertyGroup>
 

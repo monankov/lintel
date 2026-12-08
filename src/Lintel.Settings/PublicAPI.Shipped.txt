@@ -31,6 +31,7 @@ Lintel.Settings.SettingAttribute.SettingAttribute() -> void
 Lintel.Settings.SettingsProvider<TSettings>
 Lintel.Settings.SettingsProvider<TSettings>.GetSettings() -> TSettings!
 Lintel.Settings.SettingsProvider<TSettings>.Options.get -> Lintel.Settings.SettingsProviderOptions!
+Lintel.Settings.SettingsProvider<TSettings>.SerializerOptions.get -> System.Text.Json.JsonSerializerOptions!
 Lintel.Settings.SettingsProvider<TSettings>.SetSettings(TSettings! settings) -> void
 Lintel.Settings.SettingsProvider<TSettings>.SettingsProvider(Lintel.Settings.SettingsProviderOptions! options) -> void
 Lintel.Settings.SettingsProviderOptions

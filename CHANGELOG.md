@@ -8,6 +8,8 @@ Breaking changes are marked **Breaking**.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - `Lintel.Settings`: `SettingsProvider<T>.SerializerOptions` gives your own provider the JSON format of
@@ -118,7 +120,8 @@ First release: ten packages for .NET 10, the successor of [Structr](https://gith
 See the [README](https://github.com/monankov/lintel#readme) for the list of packages and the
 [migration guide](https://github.com/monankov/lintel/blob/main/docs/migration-from-structr.md) for moving from Structr.
 
-[Unreleased]: https://github.com/monankov/lintel/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/monankov/lintel/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/monankov/lintel/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/monankov/lintel/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/monankov/lintel/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/monankov/lintel/compare/v0.1.0...v0.2.0

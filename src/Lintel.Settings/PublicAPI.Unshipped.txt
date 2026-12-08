@@ -1,2 +1,1 @@
 #nullable enable
-Lintel.Settings.SettingsProvider<TSettings>.SerializerOptions.get -> System.Text.Json.JsonSerializerOptions!

@@ -64,7 +64,10 @@ public sealed class DocumentArchiving : StateMachineConfiguration<Document, Docu
         => stateMachine.Configure(DocumentState.Rejected).InternalTransitionIf(DocumentAction.Archive, () => entity.Log.Count == 0, "nothing logged");
 }
 
-public sealed class DocumentStateflowProvider(IStateMachineProvider stateMachines) : IStateflowProvider<Document, int, DocumentState, DocumentAction>
+/// <summary>An application's own provider interface, as Structr applications declare them.</summary>
+public interface IDocumentStateflowProvider : IStateflowProvider<Document, int, DocumentState, DocumentAction>;
+
+public sealed class DocumentStateflowProvider(IStateMachineProvider stateMachines) : IDocumentStateflowProvider
 {
     public async Task<Stateflow<Document, DocumentState, DocumentAction>> GetStateflowAsync(int entityId, CancellationToken cancellationToken = default)
     {
@@ -187,6 +190,10 @@ public class StateflowsTests
         stateflow.Entity.Id.Should().Be(42);
         stateflow.StateMachine.CanFire(DocumentAction.Send).Should().BeTrue();
     }
+
+    [Fact]
+    public void Stateflow_provider_is_registered_under_derived_interface()
+        => Services().GetRequiredService<IDocumentStateflowProvider>().Should().BeOfType<DocumentStateflowProvider>();
 
     [Fact]
     public void Configurations_are_not_duplicated_by_repeated_registration()

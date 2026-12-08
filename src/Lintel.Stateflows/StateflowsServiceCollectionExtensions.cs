@@ -54,7 +54,10 @@ namespace Microsoft.Extensions.DependencyInjection
         /// </summary>
         /// <remarks>
         /// Every configuration of an entity is registered and applied (calling this method again does not duplicate them);
-        /// only the first <see cref="IStateflowProvider{TEntity, TKey, TState, TTrigger}"/> of a type is registered.
+        /// only the first <see cref="IStateflowProvider{TEntity, TKey, TState, TTrigger}"/> of a type is registered. A stateflow
+        /// provider is registered under <see cref="IStateflowProvider{TEntity, TKey, TState, TTrigger}"/> and under its own
+        /// interfaces derived from it. A helper that only some configurations use must not implement
+        /// <see cref="IStateMachineConfiguration{TEntity, TState, TTrigger}"/>: it would be applied to every machine.
         /// </remarks>
         /// <param name="services">The service collection.</param>
         /// <param name="configureOptions">Configures <see cref="StateflowServiceOptions"/>.</param>
@@ -81,15 +84,16 @@ namespace Microsoft.Extensions.DependencyInjection
 
             foreach (var type in types)
             {
-                foreach (var @interface in type.ImplementedInterfaces.Where(i => i.IsGenericType))
+                foreach (var @interface in type.ImplementedInterfaces)
                 {
-                    var definition = @interface.GetGenericTypeDefinition();
-                    if (definition == typeof(IStateMachineConfiguration<,,>))
+                    if (IsGeneric(@interface, typeof(IStateMachineConfiguration<,,>)))
                     {
                         services.TryAddEnumerable(ServiceDescriptor.Transient(@interface, type));
                     }
-                    else if (definition == typeof(IStateflowProvider<,,,>))
+                    else if (IsGeneric(@interface, typeof(IStateflowProvider<,,,>))
+                        || @interface.GetInterfaces().Any(i => IsGeneric(i, typeof(IStateflowProvider<,,,>))))
                     {
+                        // Also the application's own interfaces derived from IStateflowProvider<,,,>, as in Structr.
                         services.TryAddTransient(@interface, type);
                     }
                 }
@@ -97,5 +101,8 @@ namespace Microsoft.Extensions.DependencyInjection
 
             return services;
         }
+
+        private static bool IsGeneric(Type type, Type definition)
+            => type.IsGenericType && type.GetGenericTypeDefinition() == definition;
     }
 }

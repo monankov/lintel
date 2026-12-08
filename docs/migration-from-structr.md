@@ -204,8 +204,12 @@ Behavior:
 `using Structr.Stateflows;` → `using Lintel.Stateflows;`. Configurations use the Stateless API as before.
 
 **Breaking:**
-- `StateMachineConfigurator` and `IStateMachineConfigurator` are removed: they were the same as
-  `StateMachineConfiguration` and `IStateMachineConfiguration`. Rename the base class.
+- `StateMachineConfigurator` and `IStateMachineConfigurator` are removed; use `StateMachineConfiguration` and
+  `IStateMachineConfiguration`. In Structr they were not the same: assembly scanning found only configurators, so
+  an `IStateMachineConfiguration` could be a helper that a configurator chose and called itself. In Lintel every
+  `IStateMachineConfiguration` found by scanning is applied. Move such helpers to your own interface that does not
+  implement `IStateMachineConfiguration` (for example
+  `Task ConfigureAsync(Stateless.StateMachine<TState, TTrigger> machine, TEntity entity, CancellationToken token)`).
 - The class `StateMachine<TState, TTrigger>` (the wrapper of the Stateless machine) is internal now, so it does not
   conflict with `Stateless.StateMachine`. Use `IStateMachine<TState, TTrigger>`.
 
@@ -213,6 +217,8 @@ Behavior:
 - **All** configurations of an entity are applied, in the order of registration. In Structr only the last one was
   used, and the others were silently ignored.
 - Classes based on `StateMachineConfiguration` are found by assembly scanning too.
+- Stateflow providers are registered under `IStateflowProvider<...>` and under your own interfaces derived from it,
+  as in Structr (since 1.0.1; in 1.0.0 register them under your interfaces yourself).
 - New: `IStateMachine.FireAsync` for async entry and exit actions. Your own `IStateMachine` classes need this method.
 
 ### Lintel.Navigation

@@ -8,6 +8,14 @@ Breaking changes are marked **Breaking**.
 
 ## [Unreleased]
 
+### Fixed
+
+- `Lintel.Stateflows`: `AddStateflows` registers a stateflow provider under the application's own interfaces derived
+  from `IStateflowProvider<...>` too, as Structr did. In 1.0.0 an application that injected such an interface did not
+  start.
+- `docs/migration-from-structr.md`: `IStateMachineConfigurator` and `IStateMachineConfiguration` of Structr were not the
+  same, the guide now says how to move helper configurations.
+
 ## [1.0.0] - 2026-12-02
 
 The first stable version. The public API was reviewed and is now kept compatible within 1.x: every public type and

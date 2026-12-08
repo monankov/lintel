@@ -70,7 +70,12 @@ public sealed class DocumentService(IStateMachineProvider machines, ShopDbContex
 
 To load an entity by its key together with its machine, implement `IStateflowProvider<TEntity, TKey, TState, TTrigger>`;
 it returns a `Stateflow` with the entity and the machine. `AddStateflows` registers such providers from the same
-assemblies.
+assemblies, under `IStateflowProvider<...>` and under your own interfaces derived from it
+(`IDocumentStateflowProvider : IStateflowProvider<...>`).
+
+`AddStateflows` applies every `IStateMachineConfiguration<...>` it finds. If a part of the configuration is chosen at
+run time (for example, a scheme per document type), keep it behind your own interface that does not implement
+`IStateMachineConfiguration<...>`, and call it from the configuration.
 
 ## Lintel
 

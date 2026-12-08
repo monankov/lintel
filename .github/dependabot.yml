@@ -17,6 +17,14 @@ updates:
           - "AngleSharp"
           - "Testcontainers*"
     ignore:
+      # Dependencies of the packages stay at the lowest .NET 10 version (LintelDependencyVersion in
+      # Directory.Packages.props), so that applications on any 10.0.x patch can install Lintel. Tests use the latest patch.
+      - dependency-name: "Microsoft.Extensions.DependencyInjection.Abstractions"
+      - dependency-name: "Microsoft.AspNetCore.DataProtection.Abstractions"
+      - dependency-name: "Microsoft.EntityFrameworkCore"
+      - dependency-name: "Microsoft.EntityFrameworkCore.Relational"
+      # The same for Stateless (LintelStatelessVersion); update StatelessVersion of the tests by hand.
+      - dependency-name: "Stateless"
       # Lintel targets .NET 10 (LTS): only patch and minor updates of the .NET 10 packages.
       - dependency-name: "Microsoft.*"
         update-types: ["version-update:semver-major"]

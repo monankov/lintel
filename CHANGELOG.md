@@ -13,6 +13,8 @@ Breaking changes are marked **Breaking**.
 - `Lintel.Stateflows`: `AddStateflows` registers a stateflow provider under the application's own interfaces derived
   from `IStateflowProvider<...>` too, as Structr did. In 1.0.0 an application that injected such an interface did not
   start.
+- `Lintel.Stateflows` requires Stateless 5.0.0 or later instead of 5.21.0, so applications on an older Stateless 5.x
+  can install it.
 - `docs/migration-from-structr.md`: `IStateMachineConfigurator` and `IStateMachineConfiguration` of Structr were not the
   same, the guide now says how to move helper configurations.
 

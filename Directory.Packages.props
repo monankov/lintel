@@ -10,6 +10,11 @@
          tests run with the latest patch. -->
     <LintelDependencyVersion Condition="'$(IsPackable)' == 'true'">10.0.0</LintelDependencyVersion>
     <LintelDependencyVersion Condition="'$(IsPackable)' != 'true'">$(MicrosoftExtensionsVersion)</LintelDependencyVersion>
+    <!-- Lintel.Stateflows requires Stateless 5.0.0 or later (the first 5.x; its tests also pass on it); tests use the
+         latest version. -->
+    <StatelessVersion>5.21.0</StatelessVersion>
+    <LintelStatelessVersion Condition="'$(IsPackable)' == 'true'">5.0.0</LintelStatelessVersion>
+    <LintelStatelessVersion Condition="'$(IsPackable)' != 'true'">$(StatelessVersion)</LintelStatelessVersion>
   </PropertyGroup>
 
   <!-- Build / packaging (applied to every packable project in src/) -->
@@ -24,7 +29,7 @@
     <PackageVersion Include="Microsoft.AspNetCore.DataProtection.Abstractions" Version="$(LintelDependencyVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(LintelDependencyVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(LintelDependencyVersion)" />
-    <PackageVersion Include="Stateless" Version="5.21.0" />
+    <PackageVersion Include="Stateless" Version="$(LintelStatelessVersion)" />
   </ItemGroup>
 
   <!-- Tests -->

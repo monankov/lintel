@@ -8,6 +8,11 @@ Breaking changes are marked **Breaking**.
 
 ## [Unreleased]
 
+### Added
+
+- `Lintel.Settings`: `SettingsProvider<T>.SerializerOptions` gives your own provider the JSON format of
+  `JsonSettingsProvider<T>`, with `[Setting]` options and encryption, so a provider of another storage does not repeat it.
+
 ### Fixed
 
 - `Lintel.Stateflows`: `AddStateflows` registers a stateflow provider under the application's own interfaces derived

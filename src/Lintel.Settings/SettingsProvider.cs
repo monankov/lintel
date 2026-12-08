@@ -1,4 +1,6 @@
 using System.Reflection;
+using System.Text.Json;
+using Lintel.Settings.Internal;
 
 namespace Lintel.Settings;
 
@@ -19,6 +21,7 @@ public abstract class SettingsProvider<TSettings> where TSettings : class, new()
 
     private readonly Lock _lock = new();
     private TSettings? _cache;
+    private JsonSerializerOptions? _serializerOptions;
 
     /// <summary>
     /// Initializes the provider.
@@ -34,6 +37,17 @@ public abstract class SettingsProvider<TSettings> where TSettings : class, new()
 
     /// <summary>The options.</summary>
     protected SettingsProviderOptions Options { get; }
+
+    /// <summary>
+    /// The JSON serializer options of settings, the same as <see cref="Providers.JsonSettingsProvider{TSettings}"/> uses:
+    /// property names are case-insensitive, comments and trailing commas are allowed, enums are written by name, private
+    /// setters are written, and <see cref="SettingAttribute"/> is applied (<c>Alias</c>, <c>DefaultValue</c>, and encryption
+    /// with <c>Protected</c> through <see cref="SettingsProviderOptions.DataProtector"/> or with <c>EncryptionPassphrase</c>).
+    /// Use it in your own provider to store settings in the same format.
+    /// </summary>
+    /// <remarks>The options are created on first use and then reused.</remarks>
+    protected JsonSerializerOptions SerializerOptions
+        => _serializerOptions ??= SettingsSerializer.CreateOptions(Options.DataProtector, forXml: false);
 
     /// <summary>
     /// Returns the settings.

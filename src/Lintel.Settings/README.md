@@ -57,6 +57,28 @@ then moved over the original, so readers never see a half-written file.
 Settings are cached and read again when the file changes. Turn the cache off with
 `AddJson<T>(path, o => o.Cache = false)`.
 
+## Your own storage
+
+To keep settings elsewhere (a key-value store, a database), derive from `SettingsProvider<T>` and register it with
+`AddProvider(...)`. Serialize with `SerializerOptions`: it gives the JSON format of `AddJson<T>` with all the options above,
+encryption included.
+
+```csharp
+public sealed class DatabaseSettingsProvider<T>(SettingsProviderOptions options, IDatabase database)
+    : SettingsProvider<T>(options) where T : class, new()
+{
+    protected override T LoadSettings() => JsonSerializer.Deserialize<T>(database.Read(typeof(T).Name), SerializerOptions) ?? new T();
+
+    protected override void UpdateSettings(T settings) => database.Write(typeof(T).Name, JsonSerializer.Serialize(settings, SerializerOptions));
+
+    protected override void RememberStorageState() => _version = database.Version(typeof(T).Name);
+
+    protected override bool IsSettingsModified() => database.Version(typeof(T).Name) != _version;
+
+    private long _version;
+}
+```
+
 ## Lintel
 
 [Lintel](https://github.com/monankov/lintel) is a set of small libraries for .NET 10 applications. See the other [`Lintel.*` packages](https://github.com/monankov/lintel#packages).

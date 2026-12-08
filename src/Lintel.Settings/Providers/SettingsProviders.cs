@@ -95,8 +95,6 @@ public abstract class FileSettingsProvider<TSettings> : SettingsProvider<TSettin
 public class JsonSettingsProvider<TSettings> : FileSettingsProvider<TSettings>
     where TSettings : class, new()
 {
-    private readonly JsonSerializerOptions _serializerOptions;
-
     /// <summary>
     /// Initializes the provider.
     /// </summary>
@@ -105,7 +103,6 @@ public class JsonSettingsProvider<TSettings> : FileSettingsProvider<TSettings>
     public JsonSettingsProvider(string path, SettingsProviderOptions options)
         : base(path, options)
     {
-        _serializerOptions = SettingsSerializer.CreateOptions(options.DataProtector, forXml: false);
     }
 
     /// <inheritdoc />
@@ -115,12 +112,12 @@ public class JsonSettingsProvider<TSettings> : FileSettingsProvider<TSettings>
         using var stream = File.OpenRead(Path);
         return stream.Length == 0
             ? new TSettings()
-            : JsonSerializer.Deserialize<TSettings>(stream, _serializerOptions) ?? new TSettings();
+            : JsonSerializer.Deserialize<TSettings>(stream, SerializerOptions) ?? new TSettings();
     }
 
     /// <inheritdoc />
     protected override void UpdateSettings(TSettings settings)
-        => WriteAtomically(stream => JsonSerializer.Serialize(stream, settings, _serializerOptions));
+        => WriteAtomically(stream => JsonSerializer.Serialize(stream, settings, SerializerOptions));
 }
 
 /// <summary>

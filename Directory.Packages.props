@@ -5,7 +5,7 @@
     <!-- Pins transitive packages to the versions below (tests and tools). Packages in src turn it off in
          src/Directory.Build.props, so that their .nuspec lists only real dependencies. -->
     <CentralPackageTransitivePinningEnabled Condition="'$(CentralPackageTransitivePinningEnabled)' == ''">true</CentralPackageTransitivePinningEnabled>
-    <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+    <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
     <!-- Packages (src/) require the lowest .NET 10 version, so that applications on any 10.0.x patch can use them;
          tests run with the latest patch. -->
     <LintelDependencyVersion Condition="'$(IsPackable)' == 'true'">10.0.0</LintelDependencyVersion>
@@ -34,7 +34,7 @@
 
   <!-- Tests -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
